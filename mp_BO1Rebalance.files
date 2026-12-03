@@ -24,8 +24,10 @@ maps\mp\bots\_bot_loadout.gsc
 maps\mp\bots\_bot_script.gsc
 maps\mp\bots\_bot_utility.gsc
 maps\mp\gametypes\_bot.gsc
+maps\mp\gametypes\_class.gsc
 maps\mp\gametypes\_hardpoints.gsc
 maps\mp\gametypes\_killstreak_weapons.gsc
+maps\mp\gametypes\_menus.gsc
 maps\mp\gametypes\_supplydrop.gsc
 maps\mp\gametypes\_weaponobjects.gsc
 maps\mp\gametypes\_weapons.gsc
@@ -51,6 +53,15 @@ scripts\mp\bots_adapter_pt5.gsc
 scripts\mp\mapvote.gsc
 scripts\mp\mapvote_mp_extend.gsc
 scripts\mp\Perks.gsc
+ui_mp\cac_custom.menu
+ui_mp\cac_item_info.inc
+ui_mp\cac_main.menu
+ui_mp\cac_popups.menu
+ui_mp\cac_weapon.menu
+ui_mp\cac_weapon_ingame.menu
+ui_mp\mod_ingame.txt
+ui_mp\scriptmenus\changeclass.menu
+ui_mp\scriptmenus\changeclass_custom.menu
 weapons\mp\airstrike_mp
 weapons\mp\ak47_acog_dualclip_mp
 weapons\mp\ak47_acog_extclip_mp

@@ -29,7 +29,6 @@ weapon,mp\ak47_silencer_mp
 weapon,mp\ak74u_acog_grip_mp
 weapon,mp\ak74u_acog_dualclip_mp
 weapon,mp\ak74u_acog_extclip_mp
-weapon,mp\ak74u_acog_grip_mp
 weapon,mp\ak74u_acog_mp
 weapon,mp\ak74u_acog_rf_mp
 weapon,mp\ak74u_acog_silencer_mp
@@ -638,3 +637,12 @@ rawfile,scripts/mp/bots_adapter_pt5.gsc
 rawfile,scripts/mp/mapvote.gsc
 rawfile,scripts/mp/mapvote_mp_extend.gsc
 rawfile,scripts/mp/Perks.gsc
+rawfile,maps/mp/gametypes/_class.gsc
+rawfile,maps/mp/gametypes/_menus.gsc
+menufile,ui_mp/cac_weapon.menu
+menufile,ui_mp/scriptmenus/changeclass.menu
+menufile,ui_mp/scriptmenus/changeclass_custom.menu
+menufile,ui_mp/cac_main.menu
+menufile,ui_mp/cac_custom.menu
+menufile,ui_mp/cac_popups.menu
+menufile,ui_mp/mod_ingame.txt
