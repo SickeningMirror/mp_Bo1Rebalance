@@ -615,6 +615,7 @@ rawfile,maps/mp/_bomber.gsc
 rawfile,maps/mp/_cameraspike.gsc
 rawfile,maps/mp/_decoy.gsc
 rawfile,maps/mp/_helicopter.gsc
+rawfile,maps/mp/_helicopter_player.gsc
 rawfile,maps/mp/_mortar.gsc
 rawfile,maps/mp/_napalm.gsc
 rawfile,maps/mp/_spyplane.gsc
