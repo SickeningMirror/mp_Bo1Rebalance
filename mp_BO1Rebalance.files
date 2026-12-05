@@ -15,6 +15,7 @@ maps\mp\_ballistic_knife.gsc
 maps\mp\_cameraspike.gsc
 maps\mp\_decoy.gsc
 maps\mp\_helicopter.gsc
+maps\mp\_helicopter_player.gsc
 maps\mp\_mortar.gsc
 maps\mp\_napalm.gsc
 maps\mp\_spyplane.gsc
@@ -25,6 +26,7 @@ maps\mp\bots\_bot_script.gsc
 maps\mp\bots\_bot_utility.gsc
 maps\mp\gametypes\_bot.gsc
 maps\mp\gametypes\_class.gsc
+maps\mp\gametypes\_globallogic_player.gsc
 maps\mp\gametypes\_hardpoints.gsc
 maps\mp\gametypes\_killstreak_weapons.gsc
 maps\mp\gametypes\_menus.gsc

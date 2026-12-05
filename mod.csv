@@ -1,5 +1,6 @@
 ignore,ignorefiles
 localize,perks
+localize,weapon
 weapon,mp\airstrike_mp
 weapon,mp\ak47_acog_dualclip_mp
 weapon,mp\ak47_acog_extclip_mp
@@ -640,6 +641,7 @@ rawfile,scripts/mp/mapvote_mp_extend.gsc
 rawfile,scripts/mp/Perks.gsc
 rawfile,maps/mp/gametypes/_class.gsc
 rawfile,maps/mp/gametypes/_menus.gsc
+rawfile,maps/mp/gametypes/_globallogic_player.gsc
 menufile,ui_mp/cac_weapon.menu
 menufile,ui_mp/scriptmenus/changeclass.menu
 menufile,ui_mp/scriptmenus/changeclass_custom.menu
