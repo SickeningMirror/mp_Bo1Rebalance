@@ -27,12 +27,14 @@ maps\mp\bots\_bot_utility.gsc
 maps\mp\gametypes\_bot.gsc
 maps\mp\gametypes\_class.gsc
 maps\mp\gametypes\_globallogic_player.gsc
+maps\mp\gametypes\_globallogic_score.gsc
 maps\mp\gametypes\_hardpoints.gsc
 maps\mp\gametypes\_killstreak_weapons.gsc
 maps\mp\gametypes\_menus.gsc
 maps\mp\gametypes\_supplydrop.gsc
 maps\mp\gametypes\_weaponobjects.gsc
 maps\mp\gametypes\_weapons.gsc
+maps\mp\gametypes\dom.gsc
 maps\mp\gametypes\gun.gsc
 maps\mp\gametypes\hlnd.gsc
 maps\mp\gametypes\oic.gsc

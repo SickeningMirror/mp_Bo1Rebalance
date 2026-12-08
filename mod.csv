@@ -642,6 +642,8 @@ rawfile,scripts/mp/Perks.gsc
 rawfile,maps/mp/gametypes/_class.gsc
 rawfile,maps/mp/gametypes/_menus.gsc
 rawfile,maps/mp/gametypes/_globallogic_player.gsc
+rawfile,maps/mp/gametypes/_globallogic_score.gsc
+rawfile,maps/mp/gametypes/dom.gsc
 menufile,ui_mp/cac_weapon.menu
 menufile,ui_mp/scriptmenus/changeclass.menu
 menufile,ui_mp/scriptmenus/changeclass_custom.menu
