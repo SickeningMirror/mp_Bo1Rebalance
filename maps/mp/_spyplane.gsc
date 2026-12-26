@@ -6,6 +6,10 @@
 init()
 {
 	level.spyplanemodel = "t5_veh_jet_u2";
+
+	// Counter UAV immunity flag; must match _clientflags.csc
+	if ( !isDefined( level.const_flag_cuav_immune ) )
+		level.const_flag_cuav_immune = 4;
 	
 	level.u2_maxhealth = 700;
 	
@@ -14,11 +18,11 @@ init()
 	level.spyplaneExitTime = 20;
 	
 	level.counteruavWeapon = "counteruav_mp";	
-	level.counteruavLength = 40.0;
+	level.counteruavLength = 45.0;
 	
 	precachemodel( level.spyplanemodel );
 	level.counteruavplaneEntranceTime = 5;
-	level.counteruavplaneExitTime = 20;
+	level.counteruavplaneExitTime = 30;
 	
 	level.fx_sr71_trail = loadfx("misc/fx_equip_sr71_contrail");
 	level.fx_sr71_glint = loadfx("misc/fx_equip_sr71_sky_glint");
@@ -81,10 +85,35 @@ onPlayerConnect()
 		level.activeUAVs[ player.entnum ] = 0;
 		level.activeCounterUAVs[ player.entnum ] = 0;
 		level.activeSatellites[ player.entnum ] = 0;
+		player thread watchCUAVImmunity();
 		if ( level.teambased == false )
 		{
 			player thread watchFFASpawn();
 		}
+	}
+}
+
+watchCUAVImmunity()
+{
+	self endon( "disconnect" );
+	last = -1;
+
+	for ( ;; )
+	{
+		has = 0;
+		// TODO: replace specialty_XXXX with Warlord Pro's perk string
+		if ( isAlive( self ) && self hasPerk( "specialty_twogrenades" ) )
+			has = 1;
+
+		if ( has != last )
+		{
+			if ( has )
+				self SetClientFlag( level.const_flag_cuav_immune );
+			else
+				self ClearClientFlag( level.const_flag_cuav_immune );
+			last = has;
+		}
+		wait 0.5;
 	}
 }
 
@@ -192,6 +221,7 @@ addActiveCounterUAV()
 
 addActiveUAV()
 {
+	self w2p_registerRecon();
 	if ( level.teamBased )
 		level.activeUAVs[self.team]++;	
 	else
@@ -207,6 +237,7 @@ addActiveUAV()
 
 addActiveSatellite()
 {
+	self w2p_registerRecon();
 	if ( level.teamBased )
 		level.activeSatellites[self.team]++;	
 	else
@@ -222,6 +253,7 @@ addActiveSatellite()
 
 removeActiveUAV()
 {
+	self.w2p_reconActive = false;
 	if ( level.teamBased )
 	{
 		level.activeUAVs[self.team]--;
@@ -273,6 +305,7 @@ removeActiveCounterUAV()
 
 removeActiveSatellite()
 {
+	self.w2p_reconActive = false;
 	if ( level.teamBased )
 	{
 		level.activeSatellites[self.team]--;
@@ -830,5 +863,25 @@ updatePlayersUAVStatus()
 	}
 }
 
+// ============================================================================
+// w2p Hardline Pro: Spy Plane and Blackbird assists
+// Active recon (Spy Plane / Blackbird) is tracked here in level.w2p_recon; the quarter-kill
+// itself is handed out by w2p_reconAssist in _globallogic_player.gsc.
+w2p_registerRecon()
+{
+	if ( !isDefined( level.w2p_recon ) )
+		level.w2p_recon = [];
 
+	self.w2p_reconActive = true;
 
+	// drop entries whose plane is gone or no longer active
+	kept = [];
+	for ( i = 0; i < level.w2p_recon.size; i++ )
+	{
+		ent = level.w2p_recon[i];
+		if ( isDefined( ent ) && isDefined( ent.w2p_reconActive ) && ent.w2p_reconActive )
+			kept[kept.size] = ent;
+	}
+	kept[kept.size] = self;
+	level.w2p_recon = kept;
+}

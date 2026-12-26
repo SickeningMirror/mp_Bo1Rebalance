@@ -1,0 +1,715 @@
+#include "ui/menudef.h"
+#include "ui_mp/common_macro.inc"
+#include "ui_mp/stats_info.inc"
+#include "ui/framestyle.inc"
+#include "ui_mp/newframe.inc"
+
+// ---- Warlord Pro second primary: fixed responses only (class first, then class token + gun) ----
+#define W2P_SEND_CUSTOM1 \
+		scriptMenuResponse "w2p_class:custom1"; \
+		if ( dvarString( "ui_w2p_customclass1" ) == "mp5k" ) { scriptMenuResponse "w2p_gun:mp5k"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "skorpion" ) { scriptMenuResponse "w2p_gun:skorpion"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "mac11" ) { scriptMenuResponse "w2p_gun:mac11"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "ak74u" ) { scriptMenuResponse "w2p_gun:ak74u"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "uzi" ) { scriptMenuResponse "w2p_gun:uzi"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "pm63" ) { scriptMenuResponse "w2p_gun:pm63"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "mpl" ) { scriptMenuResponse "w2p_gun:mpl"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "spectre" ) { scriptMenuResponse "w2p_gun:spectre"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "kiparis" ) { scriptMenuResponse "w2p_gun:kiparis"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "m16" ) { scriptMenuResponse "w2p_gun:m16"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "enfield" ) { scriptMenuResponse "w2p_gun:enfield"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "m14" ) { scriptMenuResponse "w2p_gun:m14"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "famas" ) { scriptMenuResponse "w2p_gun:famas"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "galil" ) { scriptMenuResponse "w2p_gun:galil"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "aug" ) { scriptMenuResponse "w2p_gun:aug"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "fnfal" ) { scriptMenuResponse "w2p_gun:fnfal"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "ak47" ) { scriptMenuResponse "w2p_gun:ak47"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "commando" ) { scriptMenuResponse "w2p_gun:commando"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "g11" ) { scriptMenuResponse "w2p_gun:g11"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "rottweil72" ) { scriptMenuResponse "w2p_gun:rottweil72"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "ithaca" ) { scriptMenuResponse "w2p_gun:ithaca"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "spas" ) { scriptMenuResponse "w2p_gun:spas"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "hs10" ) { scriptMenuResponse "w2p_gun:hs10"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "hk21" ) { scriptMenuResponse "w2p_gun:hk21"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "rpk" ) { scriptMenuResponse "w2p_gun:rpk"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "m60" ) { scriptMenuResponse "w2p_gun:m60"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "stoner63" ) { scriptMenuResponse "w2p_gun:stoner63"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "dragunov" ) { scriptMenuResponse "w2p_gun:dragunov"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "wa2000" ) { scriptMenuResponse "w2p_gun:wa2000"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "l96a1" ) { scriptMenuResponse "w2p_gun:l96a1"; } \
+		elseif ( dvarString( "ui_w2p_customclass1" ) == "psg1" ) { scriptMenuResponse "w2p_gun:psg1"; } \
+		else { scriptMenuResponse "w2p_gun:"; }
+#define W2P_SEND_CUSTOM2 \
+		scriptMenuResponse "w2p_class:custom2"; \
+		if ( dvarString( "ui_w2p_customclass2" ) == "mp5k" ) { scriptMenuResponse "w2p_gun:mp5k"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "skorpion" ) { scriptMenuResponse "w2p_gun:skorpion"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "mac11" ) { scriptMenuResponse "w2p_gun:mac11"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "ak74u" ) { scriptMenuResponse "w2p_gun:ak74u"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "uzi" ) { scriptMenuResponse "w2p_gun:uzi"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "pm63" ) { scriptMenuResponse "w2p_gun:pm63"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "mpl" ) { scriptMenuResponse "w2p_gun:mpl"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "spectre" ) { scriptMenuResponse "w2p_gun:spectre"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "kiparis" ) { scriptMenuResponse "w2p_gun:kiparis"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "m16" ) { scriptMenuResponse "w2p_gun:m16"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "enfield" ) { scriptMenuResponse "w2p_gun:enfield"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "m14" ) { scriptMenuResponse "w2p_gun:m14"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "famas" ) { scriptMenuResponse "w2p_gun:famas"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "galil" ) { scriptMenuResponse "w2p_gun:galil"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "aug" ) { scriptMenuResponse "w2p_gun:aug"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "fnfal" ) { scriptMenuResponse "w2p_gun:fnfal"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "ak47" ) { scriptMenuResponse "w2p_gun:ak47"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "commando" ) { scriptMenuResponse "w2p_gun:commando"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "g11" ) { scriptMenuResponse "w2p_gun:g11"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "rottweil72" ) { scriptMenuResponse "w2p_gun:rottweil72"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "ithaca" ) { scriptMenuResponse "w2p_gun:ithaca"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "spas" ) { scriptMenuResponse "w2p_gun:spas"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "hs10" ) { scriptMenuResponse "w2p_gun:hs10"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "hk21" ) { scriptMenuResponse "w2p_gun:hk21"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "rpk" ) { scriptMenuResponse "w2p_gun:rpk"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "m60" ) { scriptMenuResponse "w2p_gun:m60"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "stoner63" ) { scriptMenuResponse "w2p_gun:stoner63"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "dragunov" ) { scriptMenuResponse "w2p_gun:dragunov"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "wa2000" ) { scriptMenuResponse "w2p_gun:wa2000"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "l96a1" ) { scriptMenuResponse "w2p_gun:l96a1"; } \
+		elseif ( dvarString( "ui_w2p_customclass2" ) == "psg1" ) { scriptMenuResponse "w2p_gun:psg1"; } \
+		else { scriptMenuResponse "w2p_gun:"; }
+#define W2P_SEND_CUSTOM3 \
+		scriptMenuResponse "w2p_class:custom3"; \
+		if ( dvarString( "ui_w2p_customclass3" ) == "mp5k" ) { scriptMenuResponse "w2p_gun:mp5k"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "skorpion" ) { scriptMenuResponse "w2p_gun:skorpion"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "mac11" ) { scriptMenuResponse "w2p_gun:mac11"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "ak74u" ) { scriptMenuResponse "w2p_gun:ak74u"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "uzi" ) { scriptMenuResponse "w2p_gun:uzi"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "pm63" ) { scriptMenuResponse "w2p_gun:pm63"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "mpl" ) { scriptMenuResponse "w2p_gun:mpl"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "spectre" ) { scriptMenuResponse "w2p_gun:spectre"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "kiparis" ) { scriptMenuResponse "w2p_gun:kiparis"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "m16" ) { scriptMenuResponse "w2p_gun:m16"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "enfield" ) { scriptMenuResponse "w2p_gun:enfield"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "m14" ) { scriptMenuResponse "w2p_gun:m14"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "famas" ) { scriptMenuResponse "w2p_gun:famas"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "galil" ) { scriptMenuResponse "w2p_gun:galil"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "aug" ) { scriptMenuResponse "w2p_gun:aug"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "fnfal" ) { scriptMenuResponse "w2p_gun:fnfal"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "ak47" ) { scriptMenuResponse "w2p_gun:ak47"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "commando" ) { scriptMenuResponse "w2p_gun:commando"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "g11" ) { scriptMenuResponse "w2p_gun:g11"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "rottweil72" ) { scriptMenuResponse "w2p_gun:rottweil72"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "ithaca" ) { scriptMenuResponse "w2p_gun:ithaca"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "spas" ) { scriptMenuResponse "w2p_gun:spas"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "hs10" ) { scriptMenuResponse "w2p_gun:hs10"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "hk21" ) { scriptMenuResponse "w2p_gun:hk21"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "rpk" ) { scriptMenuResponse "w2p_gun:rpk"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "m60" ) { scriptMenuResponse "w2p_gun:m60"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "stoner63" ) { scriptMenuResponse "w2p_gun:stoner63"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "dragunov" ) { scriptMenuResponse "w2p_gun:dragunov"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "wa2000" ) { scriptMenuResponse "w2p_gun:wa2000"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "l96a1" ) { scriptMenuResponse "w2p_gun:l96a1"; } \
+		elseif ( dvarString( "ui_w2p_customclass3" ) == "psg1" ) { scriptMenuResponse "w2p_gun:psg1"; } \
+		else { scriptMenuResponse "w2p_gun:"; }
+#define W2P_SEND_CUSTOM4 \
+		scriptMenuResponse "w2p_class:custom4"; \
+		if ( dvarString( "ui_w2p_customclass4" ) == "mp5k" ) { scriptMenuResponse "w2p_gun:mp5k"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "skorpion" ) { scriptMenuResponse "w2p_gun:skorpion"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "mac11" ) { scriptMenuResponse "w2p_gun:mac11"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "ak74u" ) { scriptMenuResponse "w2p_gun:ak74u"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "uzi" ) { scriptMenuResponse "w2p_gun:uzi"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "pm63" ) { scriptMenuResponse "w2p_gun:pm63"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "mpl" ) { scriptMenuResponse "w2p_gun:mpl"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "spectre" ) { scriptMenuResponse "w2p_gun:spectre"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "kiparis" ) { scriptMenuResponse "w2p_gun:kiparis"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "m16" ) { scriptMenuResponse "w2p_gun:m16"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "enfield" ) { scriptMenuResponse "w2p_gun:enfield"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "m14" ) { scriptMenuResponse "w2p_gun:m14"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "famas" ) { scriptMenuResponse "w2p_gun:famas"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "galil" ) { scriptMenuResponse "w2p_gun:galil"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "aug" ) { scriptMenuResponse "w2p_gun:aug"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "fnfal" ) { scriptMenuResponse "w2p_gun:fnfal"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "ak47" ) { scriptMenuResponse "w2p_gun:ak47"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "commando" ) { scriptMenuResponse "w2p_gun:commando"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "g11" ) { scriptMenuResponse "w2p_gun:g11"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "rottweil72" ) { scriptMenuResponse "w2p_gun:rottweil72"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "ithaca" ) { scriptMenuResponse "w2p_gun:ithaca"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "spas" ) { scriptMenuResponse "w2p_gun:spas"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "hs10" ) { scriptMenuResponse "w2p_gun:hs10"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "hk21" ) { scriptMenuResponse "w2p_gun:hk21"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "rpk" ) { scriptMenuResponse "w2p_gun:rpk"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "m60" ) { scriptMenuResponse "w2p_gun:m60"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "stoner63" ) { scriptMenuResponse "w2p_gun:stoner63"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "dragunov" ) { scriptMenuResponse "w2p_gun:dragunov"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "wa2000" ) { scriptMenuResponse "w2p_gun:wa2000"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "l96a1" ) { scriptMenuResponse "w2p_gun:l96a1"; } \
+		elseif ( dvarString( "ui_w2p_customclass4" ) == "psg1" ) { scriptMenuResponse "w2p_gun:psg1"; } \
+		else { scriptMenuResponse "w2p_gun:"; }
+#define W2P_SEND_CUSTOM5 \
+		scriptMenuResponse "w2p_class:custom5"; \
+		if ( dvarString( "ui_w2p_customclass5" ) == "mp5k" ) { scriptMenuResponse "w2p_gun:mp5k"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "skorpion" ) { scriptMenuResponse "w2p_gun:skorpion"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "mac11" ) { scriptMenuResponse "w2p_gun:mac11"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "ak74u" ) { scriptMenuResponse "w2p_gun:ak74u"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "uzi" ) { scriptMenuResponse "w2p_gun:uzi"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "pm63" ) { scriptMenuResponse "w2p_gun:pm63"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "mpl" ) { scriptMenuResponse "w2p_gun:mpl"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "spectre" ) { scriptMenuResponse "w2p_gun:spectre"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "kiparis" ) { scriptMenuResponse "w2p_gun:kiparis"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "m16" ) { scriptMenuResponse "w2p_gun:m16"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "enfield" ) { scriptMenuResponse "w2p_gun:enfield"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "m14" ) { scriptMenuResponse "w2p_gun:m14"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "famas" ) { scriptMenuResponse "w2p_gun:famas"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "galil" ) { scriptMenuResponse "w2p_gun:galil"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "aug" ) { scriptMenuResponse "w2p_gun:aug"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "fnfal" ) { scriptMenuResponse "w2p_gun:fnfal"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "ak47" ) { scriptMenuResponse "w2p_gun:ak47"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "commando" ) { scriptMenuResponse "w2p_gun:commando"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "g11" ) { scriptMenuResponse "w2p_gun:g11"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "rottweil72" ) { scriptMenuResponse "w2p_gun:rottweil72"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "ithaca" ) { scriptMenuResponse "w2p_gun:ithaca"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "spas" ) { scriptMenuResponse "w2p_gun:spas"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "hs10" ) { scriptMenuResponse "w2p_gun:hs10"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "hk21" ) { scriptMenuResponse "w2p_gun:hk21"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "rpk" ) { scriptMenuResponse "w2p_gun:rpk"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "m60" ) { scriptMenuResponse "w2p_gun:m60"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "stoner63" ) { scriptMenuResponse "w2p_gun:stoner63"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "dragunov" ) { scriptMenuResponse "w2p_gun:dragunov"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "wa2000" ) { scriptMenuResponse "w2p_gun:wa2000"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "l96a1" ) { scriptMenuResponse "w2p_gun:l96a1"; } \
+		elseif ( dvarString( "ui_w2p_customclass5" ) == "psg1" ) { scriptMenuResponse "w2p_gun:psg1"; } \
+		else { scriptMenuResponse "w2p_gun:"; }
+#define W2P_SEND_PRESTIGE1 \
+		scriptMenuResponse "w2p_class:prestige1"; \
+		if ( dvarString( "ui_w2p_prestigeclass1" ) == "mp5k" ) { scriptMenuResponse "w2p_gun:mp5k"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "skorpion" ) { scriptMenuResponse "w2p_gun:skorpion"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "mac11" ) { scriptMenuResponse "w2p_gun:mac11"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "ak74u" ) { scriptMenuResponse "w2p_gun:ak74u"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "uzi" ) { scriptMenuResponse "w2p_gun:uzi"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "pm63" ) { scriptMenuResponse "w2p_gun:pm63"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "mpl" ) { scriptMenuResponse "w2p_gun:mpl"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "spectre" ) { scriptMenuResponse "w2p_gun:spectre"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "kiparis" ) { scriptMenuResponse "w2p_gun:kiparis"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "m16" ) { scriptMenuResponse "w2p_gun:m16"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "enfield" ) { scriptMenuResponse "w2p_gun:enfield"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "m14" ) { scriptMenuResponse "w2p_gun:m14"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "famas" ) { scriptMenuResponse "w2p_gun:famas"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "galil" ) { scriptMenuResponse "w2p_gun:galil"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "aug" ) { scriptMenuResponse "w2p_gun:aug"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "fnfal" ) { scriptMenuResponse "w2p_gun:fnfal"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "ak47" ) { scriptMenuResponse "w2p_gun:ak47"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "commando" ) { scriptMenuResponse "w2p_gun:commando"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "g11" ) { scriptMenuResponse "w2p_gun:g11"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "rottweil72" ) { scriptMenuResponse "w2p_gun:rottweil72"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "ithaca" ) { scriptMenuResponse "w2p_gun:ithaca"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "spas" ) { scriptMenuResponse "w2p_gun:spas"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "hs10" ) { scriptMenuResponse "w2p_gun:hs10"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "hk21" ) { scriptMenuResponse "w2p_gun:hk21"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "rpk" ) { scriptMenuResponse "w2p_gun:rpk"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "m60" ) { scriptMenuResponse "w2p_gun:m60"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "stoner63" ) { scriptMenuResponse "w2p_gun:stoner63"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "dragunov" ) { scriptMenuResponse "w2p_gun:dragunov"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "wa2000" ) { scriptMenuResponse "w2p_gun:wa2000"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "l96a1" ) { scriptMenuResponse "w2p_gun:l96a1"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass1" ) == "psg1" ) { scriptMenuResponse "w2p_gun:psg1"; } \
+		else { scriptMenuResponse "w2p_gun:"; }
+#define W2P_SEND_PRESTIGE2 \
+		scriptMenuResponse "w2p_class:prestige2"; \
+		if ( dvarString( "ui_w2p_prestigeclass2" ) == "mp5k" ) { scriptMenuResponse "w2p_gun:mp5k"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "skorpion" ) { scriptMenuResponse "w2p_gun:skorpion"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "mac11" ) { scriptMenuResponse "w2p_gun:mac11"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "ak74u" ) { scriptMenuResponse "w2p_gun:ak74u"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "uzi" ) { scriptMenuResponse "w2p_gun:uzi"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "pm63" ) { scriptMenuResponse "w2p_gun:pm63"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "mpl" ) { scriptMenuResponse "w2p_gun:mpl"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "spectre" ) { scriptMenuResponse "w2p_gun:spectre"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "kiparis" ) { scriptMenuResponse "w2p_gun:kiparis"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "m16" ) { scriptMenuResponse "w2p_gun:m16"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "enfield" ) { scriptMenuResponse "w2p_gun:enfield"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "m14" ) { scriptMenuResponse "w2p_gun:m14"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "famas" ) { scriptMenuResponse "w2p_gun:famas"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "galil" ) { scriptMenuResponse "w2p_gun:galil"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "aug" ) { scriptMenuResponse "w2p_gun:aug"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "fnfal" ) { scriptMenuResponse "w2p_gun:fnfal"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "ak47" ) { scriptMenuResponse "w2p_gun:ak47"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "commando" ) { scriptMenuResponse "w2p_gun:commando"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "g11" ) { scriptMenuResponse "w2p_gun:g11"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "rottweil72" ) { scriptMenuResponse "w2p_gun:rottweil72"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "ithaca" ) { scriptMenuResponse "w2p_gun:ithaca"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "spas" ) { scriptMenuResponse "w2p_gun:spas"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "hs10" ) { scriptMenuResponse "w2p_gun:hs10"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "hk21" ) { scriptMenuResponse "w2p_gun:hk21"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "rpk" ) { scriptMenuResponse "w2p_gun:rpk"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "m60" ) { scriptMenuResponse "w2p_gun:m60"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "stoner63" ) { scriptMenuResponse "w2p_gun:stoner63"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "dragunov" ) { scriptMenuResponse "w2p_gun:dragunov"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "wa2000" ) { scriptMenuResponse "w2p_gun:wa2000"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "l96a1" ) { scriptMenuResponse "w2p_gun:l96a1"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass2" ) == "psg1" ) { scriptMenuResponse "w2p_gun:psg1"; } \
+		else { scriptMenuResponse "w2p_gun:"; }
+#define W2P_SEND_PRESTIGE3 \
+		scriptMenuResponse "w2p_class:prestige3"; \
+		if ( dvarString( "ui_w2p_prestigeclass3" ) == "mp5k" ) { scriptMenuResponse "w2p_gun:mp5k"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "skorpion" ) { scriptMenuResponse "w2p_gun:skorpion"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "mac11" ) { scriptMenuResponse "w2p_gun:mac11"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "ak74u" ) { scriptMenuResponse "w2p_gun:ak74u"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "uzi" ) { scriptMenuResponse "w2p_gun:uzi"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "pm63" ) { scriptMenuResponse "w2p_gun:pm63"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "mpl" ) { scriptMenuResponse "w2p_gun:mpl"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "spectre" ) { scriptMenuResponse "w2p_gun:spectre"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "kiparis" ) { scriptMenuResponse "w2p_gun:kiparis"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "m16" ) { scriptMenuResponse "w2p_gun:m16"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "enfield" ) { scriptMenuResponse "w2p_gun:enfield"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "m14" ) { scriptMenuResponse "w2p_gun:m14"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "famas" ) { scriptMenuResponse "w2p_gun:famas"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "galil" ) { scriptMenuResponse "w2p_gun:galil"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "aug" ) { scriptMenuResponse "w2p_gun:aug"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "fnfal" ) { scriptMenuResponse "w2p_gun:fnfal"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "ak47" ) { scriptMenuResponse "w2p_gun:ak47"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "commando" ) { scriptMenuResponse "w2p_gun:commando"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "g11" ) { scriptMenuResponse "w2p_gun:g11"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "rottweil72" ) { scriptMenuResponse "w2p_gun:rottweil72"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "ithaca" ) { scriptMenuResponse "w2p_gun:ithaca"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "spas" ) { scriptMenuResponse "w2p_gun:spas"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "hs10" ) { scriptMenuResponse "w2p_gun:hs10"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "hk21" ) { scriptMenuResponse "w2p_gun:hk21"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "rpk" ) { scriptMenuResponse "w2p_gun:rpk"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "m60" ) { scriptMenuResponse "w2p_gun:m60"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "stoner63" ) { scriptMenuResponse "w2p_gun:stoner63"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "dragunov" ) { scriptMenuResponse "w2p_gun:dragunov"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "wa2000" ) { scriptMenuResponse "w2p_gun:wa2000"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "l96a1" ) { scriptMenuResponse "w2p_gun:l96a1"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass3" ) == "psg1" ) { scriptMenuResponse "w2p_gun:psg1"; } \
+		else { scriptMenuResponse "w2p_gun:"; }
+#define W2P_SEND_PRESTIGE4 \
+		scriptMenuResponse "w2p_class:prestige4"; \
+		if ( dvarString( "ui_w2p_prestigeclass4" ) == "mp5k" ) { scriptMenuResponse "w2p_gun:mp5k"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "skorpion" ) { scriptMenuResponse "w2p_gun:skorpion"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "mac11" ) { scriptMenuResponse "w2p_gun:mac11"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "ak74u" ) { scriptMenuResponse "w2p_gun:ak74u"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "uzi" ) { scriptMenuResponse "w2p_gun:uzi"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "pm63" ) { scriptMenuResponse "w2p_gun:pm63"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "mpl" ) { scriptMenuResponse "w2p_gun:mpl"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "spectre" ) { scriptMenuResponse "w2p_gun:spectre"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "kiparis" ) { scriptMenuResponse "w2p_gun:kiparis"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "m16" ) { scriptMenuResponse "w2p_gun:m16"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "enfield" ) { scriptMenuResponse "w2p_gun:enfield"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "m14" ) { scriptMenuResponse "w2p_gun:m14"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "famas" ) { scriptMenuResponse "w2p_gun:famas"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "galil" ) { scriptMenuResponse "w2p_gun:galil"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "aug" ) { scriptMenuResponse "w2p_gun:aug"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "fnfal" ) { scriptMenuResponse "w2p_gun:fnfal"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "ak47" ) { scriptMenuResponse "w2p_gun:ak47"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "commando" ) { scriptMenuResponse "w2p_gun:commando"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "g11" ) { scriptMenuResponse "w2p_gun:g11"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "rottweil72" ) { scriptMenuResponse "w2p_gun:rottweil72"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "ithaca" ) { scriptMenuResponse "w2p_gun:ithaca"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "spas" ) { scriptMenuResponse "w2p_gun:spas"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "hs10" ) { scriptMenuResponse "w2p_gun:hs10"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "hk21" ) { scriptMenuResponse "w2p_gun:hk21"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "rpk" ) { scriptMenuResponse "w2p_gun:rpk"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "m60" ) { scriptMenuResponse "w2p_gun:m60"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "stoner63" ) { scriptMenuResponse "w2p_gun:stoner63"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "dragunov" ) { scriptMenuResponse "w2p_gun:dragunov"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "wa2000" ) { scriptMenuResponse "w2p_gun:wa2000"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "l96a1" ) { scriptMenuResponse "w2p_gun:l96a1"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass4" ) == "psg1" ) { scriptMenuResponse "w2p_gun:psg1"; } \
+		else { scriptMenuResponse "w2p_gun:"; }
+#define W2P_SEND_PRESTIGE5 \
+		scriptMenuResponse "w2p_class:prestige5"; \
+		if ( dvarString( "ui_w2p_prestigeclass5" ) == "mp5k" ) { scriptMenuResponse "w2p_gun:mp5k"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "skorpion" ) { scriptMenuResponse "w2p_gun:skorpion"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "mac11" ) { scriptMenuResponse "w2p_gun:mac11"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "ak74u" ) { scriptMenuResponse "w2p_gun:ak74u"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "uzi" ) { scriptMenuResponse "w2p_gun:uzi"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "pm63" ) { scriptMenuResponse "w2p_gun:pm63"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "mpl" ) { scriptMenuResponse "w2p_gun:mpl"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "spectre" ) { scriptMenuResponse "w2p_gun:spectre"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "kiparis" ) { scriptMenuResponse "w2p_gun:kiparis"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "m16" ) { scriptMenuResponse "w2p_gun:m16"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "enfield" ) { scriptMenuResponse "w2p_gun:enfield"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "m14" ) { scriptMenuResponse "w2p_gun:m14"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "famas" ) { scriptMenuResponse "w2p_gun:famas"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "galil" ) { scriptMenuResponse "w2p_gun:galil"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "aug" ) { scriptMenuResponse "w2p_gun:aug"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "fnfal" ) { scriptMenuResponse "w2p_gun:fnfal"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "ak47" ) { scriptMenuResponse "w2p_gun:ak47"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "commando" ) { scriptMenuResponse "w2p_gun:commando"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "g11" ) { scriptMenuResponse "w2p_gun:g11"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "rottweil72" ) { scriptMenuResponse "w2p_gun:rottweil72"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "ithaca" ) { scriptMenuResponse "w2p_gun:ithaca"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "spas" ) { scriptMenuResponse "w2p_gun:spas"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "hs10" ) { scriptMenuResponse "w2p_gun:hs10"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "hk21" ) { scriptMenuResponse "w2p_gun:hk21"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "rpk" ) { scriptMenuResponse "w2p_gun:rpk"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "m60" ) { scriptMenuResponse "w2p_gun:m60"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "stoner63" ) { scriptMenuResponse "w2p_gun:stoner63"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "dragunov" ) { scriptMenuResponse "w2p_gun:dragunov"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "wa2000" ) { scriptMenuResponse "w2p_gun:wa2000"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "l96a1" ) { scriptMenuResponse "w2p_gun:l96a1"; } \
+		elseif ( dvarString( "ui_w2p_prestigeclass5" ) == "psg1" ) { scriptMenuResponse "w2p_gun:psg1"; } \
+		else { scriptMenuResponse "w2p_gun:"; }
+
+
+#undef  CHOICE_X_START
+#define CHOICE_X_START				30
+#undef  CHOICE_Y_START
+#define CHOICE_Y_START				-105
+
+#ifdef PC
+	#define	PC_INGAME //for background in overlaybg.inc
+#endif
+
+#define CHOICE_SEP_OFFSET_Y			-2
+#define CHOICE_SEP_1				5
+
+#include "ui_mp/menustyle.inc"
+#include "ui/choices_setup_common.menu"
+#include "ui_mp/overlaybg.inc"
+
+#define HIGH_BOUND					"1000"
+
+#undef	BUTTON_BG_X_START
+#define BUTTON_BG_X_START			30
+#undef	BUTTON_BG_Y_START
+#define	BUTTON_BG_Y_START			42
+
+#undef	CHOICE_TEXTSTYLE
+#define	CHOICE_TEXTSTYLE			ITEM_TEXTSTYLE_NORMAL
+
+#undef	CHOICE_SIZE_X
+#define CHOICE_SIZE_X				200
+
+#undef	CHOICE_HORIZONTAL_ALIGN
+#define CHOICE_HORIZONTAL_ALIGN		HORIZONTAL_ALIGN_LEFT
+
+#undef	CHOICE_VERTICAL_ALIGN
+#define CHOICE_VERTICAL_ALIGN		VERTICAL_ALIGN_CENTER
+
+// ------
+
+#undef ON_ESC
+#define ON_ESC		scriptMenuResponse "back";	
+
+{
+	menuDef
+	{
+		name			"changeclass"
+		rect			0 0 640 480 HORIZONTAL_ALIGN_FULLSCREEN VERTICAL_ALIGN_FULLSCREEN
+		focuscolor		COLOR_FOCUSED
+		style			WINDOW_STYLE_EMPTY
+#ifdef CONSOLE
+		blurWorld		7.0
+#endif
+		onOpen
+		{
+			if ( IsSplitscreen() )
+			{
+				close self;
+				if ( IsViewportLarge() )
+				{
+					open "changeclass_splitscreen";
+				}
+				else
+				{
+					open "changeclass_splitscreen_small";
+				}
+			}
+			else
+			{
+				// update player's XP
+				execNow "statGetByNameInDvar RANKXP ui_stat_rankxp";
+				
+				if ( dvarString( ui_custom_name ) == "" )
+				{
+					execnow set ui_custom_name customclass1;
+				}
+				
+				if( dvarString( ui_class ) == "" )
+				{
+					execnow set ui_class class_smg; 
+				}
+				/*set ui_multi_s "HIGH_BOUND"; set ui_multi_dt 0";*/
+				
+				setfocusbydvar "ui_customclass_selected";
+				//focusFirst
+			}
+			if (IsInGame())
+			{
+				showMenu "pausedbkgnd";
+			}		
+			
+#ifdef PC
+			setLocalVarBool ui_hide_cac_item_info_highlights 1;
+#endif // #ifdef PC
+		}
+		onClose
+		{
+			if (IsInGame())
+			{
+				hideMenu "pausedbkgnd";
+			}
+			
+#ifdef PC
+			setLocalVarBool ui_hide_cac_item_info_highlights 0;
+#endif // #ifdef PC			
+		}
+		onEsc 
+		{
+			ON_ESC
+		}
+		
+		execkeyint BUTTON_START
+		{
+			close self;
+		}
+		
+		
+#ifndef PC // background overlay
+		#include "ui_mp/ingamebg.inc"
+#endif		// background overlay
+
+		// ------------------ TREE TITLE ------------------
+		
+		CHOICE_MENU_TITLE_ALIGN_VIS( "@MPUI_CHOOSE_CLASS_CAPS",  HORIZONTAL_ALIGN_LEFT VERTICAL_ALIGN_TOP, ITEM_ALIGN_MIDDLE_LEFT, 1 )
+		
+		//=========================================================================
+		//================ MENU SELECTION FOR ONLINE/OFFLINE GAME =================
+		//=========================================================================
+
+		#define IS_ONLINE_GAME			( dvarInt( splitscreen ) == 0 && dvarInt( systemlink ) == 0 )
+		#define IS_BASICTRAINING_GAME	( dvarInt( xblive_basictraining ) > 0 )
+
+		#define FOCUS_CHECK( pnum ) \
+				dvartest "ui_customclass_selected" focusdvar { pnum }
+
+		#define ACTION_COMMON( pnum ) \
+				setDvar ui_customclass_selected pnum; 
+
+		#define SHOW_ONLINE_CLASS_NAME		( IS_ONLINE_GAME && !IS_BASICTRAINING_GAME )
+		#define CUSTOM_CLASS_TEXT( online, offline )	\
+				Select( SHOW_ONLINE_CLASS_NAME, dvarString( online ), dvarString( offline ) )
+				
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	1, CUSTOM_CLASS_TEXT( customclass1, offline_customclass1 ), 
+											scriptMenuResponse "custom1,0"; W2P_SEND_CUSTOM1 ACTION_COMMON( 6 ), 
+											exec "set ui_custom_name customclass1; set ui_multi_s 0; set ui_multi_dt "HIGH_BOUND; setdvar ui_w2pl_on 1; execnow set ui_w2pl_customclass1_primary ( getCACItemIndex( "customclass1", "primary" ) ); execnow set ui_w2pl_customclass1_primaryattachmenttop ( getCACItemIndex( "customclass1", "primaryattachmenttop" ) ); execnow set ui_w2pl_customclass1_primaryattachmentbottom ( getCACItemIndex( "customclass1", "primaryattachmentbottom" ) ); execnow set ui_w2pl_customclass1_primaryattachmenttrigger ( getCACItemIndex( "customclass1", "primaryattachmenttrigger" ) ); execnow set ui_w2pl_customclass1_primaryattachmentmuzzle ( getCACItemIndex( "customclass1", "primaryattachmentmuzzle" ) ); execnow set ui_w2pl_customclass1_secondary ( getCACItemIndex( "customclass1", "secondary" ) ); execnow set ui_w2pl_customclass1_secondaryattachmenttop ( getCACItemIndex( "customclass1", "secondaryattachmenttop" ) ); execnow set ui_w2pl_customclass1_secondaryattachmentbottom ( getCACItemIndex( "customclass1", "secondaryattachmentbottom" ) ); execnow set ui_w2pl_customclass1_secondaryattachmenttrigger ( getCACItemIndex( "customclass1", "secondaryattachmenttrigger" ) ); execnow set ui_w2pl_customclass1_secondaryattachmentmuzzle ( getCACItemIndex( "customclass1", "secondaryattachmentmuzzle" ) ); execnow set ui_w2pl_customclass1_primarygrenade ( getCACItemIndex( "customclass1", "primarygrenade" ) ); execnow set ui_w2pl_customclass1_specialgrenade ( getCACItemIndex( "customclass1", "specialgrenade" ) ); execnow set ui_w2pl_customclass1_equipment ( getCACItemIndex( "customclass1", "equipment" ) ); execnow set ui_w2pl_customclass1_specialty1 ( getCACItemIndex( "customclass1", "specialty1" ) ); execnow set ui_w2pl_customclass1_specialty2 ( getCACItemIndex( "customclass1", "specialty2" ) ); execnow set ui_w2pl_customclass1_specialty3 ( getCACItemIndex( "customclass1", "specialty3" ) );, 
+											;, 
+											!IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ), FOCUS_CHECK( 6 ) )	
+		FRAME_CHOICE_DBUTTON_FOCUS_VIS_EX(	1, CUSTOM_CLASS_TEXT( customclass1, offline_customclass1 ), 
+											;, 
+											;, 
+											IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ), decoration )
+
+											
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	2, CUSTOM_CLASS_TEXT( customclass2, offline_customclass2 ), 
+											scriptMenuResponse "custom2,0"; W2P_SEND_CUSTOM2 ACTION_COMMON( 7 ), 
+											exec "set ui_custom_name customclass2; set ui_multi_s 0; set ui_multi_dt "HIGH_BOUND; setdvar ui_w2pl_on 1; execnow set ui_w2pl_customclass2_primary ( getCACItemIndex( "customclass2", "primary" ) ); execnow set ui_w2pl_customclass2_primaryattachmenttop ( getCACItemIndex( "customclass2", "primaryattachmenttop" ) ); execnow set ui_w2pl_customclass2_primaryattachmentbottom ( getCACItemIndex( "customclass2", "primaryattachmentbottom" ) ); execnow set ui_w2pl_customclass2_primaryattachmenttrigger ( getCACItemIndex( "customclass2", "primaryattachmenttrigger" ) ); execnow set ui_w2pl_customclass2_primaryattachmentmuzzle ( getCACItemIndex( "customclass2", "primaryattachmentmuzzle" ) ); execnow set ui_w2pl_customclass2_secondary ( getCACItemIndex( "customclass2", "secondary" ) ); execnow set ui_w2pl_customclass2_secondaryattachmenttop ( getCACItemIndex( "customclass2", "secondaryattachmenttop" ) ); execnow set ui_w2pl_customclass2_secondaryattachmentbottom ( getCACItemIndex( "customclass2", "secondaryattachmentbottom" ) ); execnow set ui_w2pl_customclass2_secondaryattachmenttrigger ( getCACItemIndex( "customclass2", "secondaryattachmenttrigger" ) ); execnow set ui_w2pl_customclass2_secondaryattachmentmuzzle ( getCACItemIndex( "customclass2", "secondaryattachmentmuzzle" ) ); execnow set ui_w2pl_customclass2_primarygrenade ( getCACItemIndex( "customclass2", "primarygrenade" ) ); execnow set ui_w2pl_customclass2_specialgrenade ( getCACItemIndex( "customclass2", "specialgrenade" ) ); execnow set ui_w2pl_customclass2_equipment ( getCACItemIndex( "customclass2", "equipment" ) ); execnow set ui_w2pl_customclass2_specialty1 ( getCACItemIndex( "customclass2", "specialty1" ) ); execnow set ui_w2pl_customclass2_specialty2 ( getCACItemIndex( "customclass2", "specialty2" ) ); execnow set ui_w2pl_customclass2_specialty3 ( getCACItemIndex( "customclass2", "specialty3" ) );, 
+											;, 
+											!IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ), FOCUS_CHECK( 7 ) )	
+		FRAME_CHOICE_DBUTTON_FOCUS_VIS_EX(	2, CUSTOM_CLASS_TEXT( customclass2, offline_customclass2 ), 
+											;, 
+											;, 
+											IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ), decoration )
+								
+											
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	3, CUSTOM_CLASS_TEXT( customclass3, offline_customclass3 ), 
+											scriptMenuResponse "custom3,0"; W2P_SEND_CUSTOM3 ACTION_COMMON( 8 ), 
+											exec "set ui_custom_name customclass3; set ui_multi_s 0; set ui_multi_dt "HIGH_BOUND; setdvar ui_w2pl_on 1; execnow set ui_w2pl_customclass3_primary ( getCACItemIndex( "customclass3", "primary" ) ); execnow set ui_w2pl_customclass3_primaryattachmenttop ( getCACItemIndex( "customclass3", "primaryattachmenttop" ) ); execnow set ui_w2pl_customclass3_primaryattachmentbottom ( getCACItemIndex( "customclass3", "primaryattachmentbottom" ) ); execnow set ui_w2pl_customclass3_primaryattachmenttrigger ( getCACItemIndex( "customclass3", "primaryattachmenttrigger" ) ); execnow set ui_w2pl_customclass3_primaryattachmentmuzzle ( getCACItemIndex( "customclass3", "primaryattachmentmuzzle" ) ); execnow set ui_w2pl_customclass3_secondary ( getCACItemIndex( "customclass3", "secondary" ) ); execnow set ui_w2pl_customclass3_secondaryattachmenttop ( getCACItemIndex( "customclass3", "secondaryattachmenttop" ) ); execnow set ui_w2pl_customclass3_secondaryattachmentbottom ( getCACItemIndex( "customclass3", "secondaryattachmentbottom" ) ); execnow set ui_w2pl_customclass3_secondaryattachmenttrigger ( getCACItemIndex( "customclass3", "secondaryattachmenttrigger" ) ); execnow set ui_w2pl_customclass3_secondaryattachmentmuzzle ( getCACItemIndex( "customclass3", "secondaryattachmentmuzzle" ) ); execnow set ui_w2pl_customclass3_primarygrenade ( getCACItemIndex( "customclass3", "primarygrenade" ) ); execnow set ui_w2pl_customclass3_specialgrenade ( getCACItemIndex( "customclass3", "specialgrenade" ) ); execnow set ui_w2pl_customclass3_equipment ( getCACItemIndex( "customclass3", "equipment" ) ); execnow set ui_w2pl_customclass3_specialty1 ( getCACItemIndex( "customclass3", "specialty1" ) ); execnow set ui_w2pl_customclass3_specialty2 ( getCACItemIndex( "customclass3", "specialty2" ) ); execnow set ui_w2pl_customclass3_specialty3 ( getCACItemIndex( "customclass3", "specialty3" ) );, 
+											;, 
+											!IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ), FOCUS_CHECK( 8 ) )	
+		FRAME_CHOICE_DBUTTON_FOCUS_VIS_EX(	3, CUSTOM_CLASS_TEXT( customclass3, offline_customclass3 ), 
+											;, 
+											;, 
+											IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ), decoration )
+
+											
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	4, CUSTOM_CLASS_TEXT( customclass4, offline_customclass4 ), 
+											scriptMenuResponse "custom4,0"; W2P_SEND_CUSTOM4 ACTION_COMMON( 9 ), 
+											exec "set ui_custom_name customclass4; set ui_multi_s 0; set ui_multi_dt "HIGH_BOUND; setdvar ui_w2pl_on 1; execnow set ui_w2pl_customclass4_primary ( getCACItemIndex( "customclass4", "primary" ) ); execnow set ui_w2pl_customclass4_primaryattachmenttop ( getCACItemIndex( "customclass4", "primaryattachmenttop" ) ); execnow set ui_w2pl_customclass4_primaryattachmentbottom ( getCACItemIndex( "customclass4", "primaryattachmentbottom" ) ); execnow set ui_w2pl_customclass4_primaryattachmenttrigger ( getCACItemIndex( "customclass4", "primaryattachmenttrigger" ) ); execnow set ui_w2pl_customclass4_primaryattachmentmuzzle ( getCACItemIndex( "customclass4", "primaryattachmentmuzzle" ) ); execnow set ui_w2pl_customclass4_secondary ( getCACItemIndex( "customclass4", "secondary" ) ); execnow set ui_w2pl_customclass4_secondaryattachmenttop ( getCACItemIndex( "customclass4", "secondaryattachmenttop" ) ); execnow set ui_w2pl_customclass4_secondaryattachmentbottom ( getCACItemIndex( "customclass4", "secondaryattachmentbottom" ) ); execnow set ui_w2pl_customclass4_secondaryattachmenttrigger ( getCACItemIndex( "customclass4", "secondaryattachmenttrigger" ) ); execnow set ui_w2pl_customclass4_secondaryattachmentmuzzle ( getCACItemIndex( "customclass4", "secondaryattachmentmuzzle" ) ); execnow set ui_w2pl_customclass4_primarygrenade ( getCACItemIndex( "customclass4", "primarygrenade" ) ); execnow set ui_w2pl_customclass4_specialgrenade ( getCACItemIndex( "customclass4", "specialgrenade" ) ); execnow set ui_w2pl_customclass4_equipment ( getCACItemIndex( "customclass4", "equipment" ) ); execnow set ui_w2pl_customclass4_specialty1 ( getCACItemIndex( "customclass4", "specialty1" ) ); execnow set ui_w2pl_customclass4_specialty2 ( getCACItemIndex( "customclass4", "specialty2" ) ); execnow set ui_w2pl_customclass4_specialty3 ( getCACItemIndex( "customclass4", "specialty3" ) );, 
+											;, 
+											!IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ), FOCUS_CHECK( 9 ) )	
+		FRAME_CHOICE_DBUTTON_FOCUS_VIS_EX(	4, CUSTOM_CLASS_TEXT( customclass4, offline_customclass4 ), 
+											;, 
+											;, 
+											IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ), decoration )
+
+											
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	5, CUSTOM_CLASS_TEXT( customclass5, offline_customclass5 ), 
+											scriptMenuResponse "custom5,0"; W2P_SEND_CUSTOM5 ACTION_COMMON( 10 ), 
+											exec "set ui_custom_name customclass5; set ui_multi_s 0; set ui_multi_dt "HIGH_BOUND; setdvar ui_w2pl_on 1; execnow set ui_w2pl_customclass5_primary ( getCACItemIndex( "customclass5", "primary" ) ); execnow set ui_w2pl_customclass5_primaryattachmenttop ( getCACItemIndex( "customclass5", "primaryattachmenttop" ) ); execnow set ui_w2pl_customclass5_primaryattachmentbottom ( getCACItemIndex( "customclass5", "primaryattachmentbottom" ) ); execnow set ui_w2pl_customclass5_primaryattachmenttrigger ( getCACItemIndex( "customclass5", "primaryattachmenttrigger" ) ); execnow set ui_w2pl_customclass5_primaryattachmentmuzzle ( getCACItemIndex( "customclass5", "primaryattachmentmuzzle" ) ); execnow set ui_w2pl_customclass5_secondary ( getCACItemIndex( "customclass5", "secondary" ) ); execnow set ui_w2pl_customclass5_secondaryattachmenttop ( getCACItemIndex( "customclass5", "secondaryattachmenttop" ) ); execnow set ui_w2pl_customclass5_secondaryattachmentbottom ( getCACItemIndex( "customclass5", "secondaryattachmentbottom" ) ); execnow set ui_w2pl_customclass5_secondaryattachmenttrigger ( getCACItemIndex( "customclass5", "secondaryattachmenttrigger" ) ); execnow set ui_w2pl_customclass5_secondaryattachmentmuzzle ( getCACItemIndex( "customclass5", "secondaryattachmentmuzzle" ) ); execnow set ui_w2pl_customclass5_primarygrenade ( getCACItemIndex( "customclass5", "primarygrenade" ) ); execnow set ui_w2pl_customclass5_specialgrenade ( getCACItemIndex( "customclass5", "specialgrenade" ) ); execnow set ui_w2pl_customclass5_equipment ( getCACItemIndex( "customclass5", "equipment" ) ); execnow set ui_w2pl_customclass5_specialty1 ( getCACItemIndex( "customclass5", "specialty1" ) ); execnow set ui_w2pl_customclass5_specialty2 ( getCACItemIndex( "customclass5", "specialty2" ) ); execnow set ui_w2pl_customclass5_specialty3 ( getCACItemIndex( "customclass5", "specialty3" ) );, 
+											;, 
+											!IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ), FOCUS_CHECK( 10 ) )	
+		FRAME_CHOICE_DBUTTON_FOCUS_VIS_EX(	5, CUSTOM_CLASS_TEXT( customclass5, offline_customclass5 ), 
+											;, 
+											;, 
+											IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ), decoration )
+
+											
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	6, "@CLASS_CLASS1", 
+											scriptMenuResponse "smg_mp,0"; ACTION_COMMON( 1 ), 
+											exec "set ui_class class_smg; set ui_multi_s "HIGH_BOUND"; set ui_multi_dt 0";, 
+											;, 
+											( IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ) || IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_1 ) || !IS_ONLINE_GAME ), FOCUS_CHECK( 1 ) )	
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	6, dvarString( prestigeclass1 ), 
+											scriptMenuResponse "prestige1,0"; W2P_SEND_PRESTIGE1 ACTION_COMMON( 11 ),
+											exec "set ui_custom_name prestigeclass1; set ui_multi_s 0; set ui_multi_dt "HIGH_BOUND; setdvar ui_w2pl_on 1; execnow set ui_w2pl_prestigeclass1_primary ( getCACItemIndex( "prestigeclass1", "primary" ) ); execnow set ui_w2pl_prestigeclass1_primaryattachmenttop ( getCACItemIndex( "prestigeclass1", "primaryattachmenttop" ) ); execnow set ui_w2pl_prestigeclass1_primaryattachmentbottom ( getCACItemIndex( "prestigeclass1", "primaryattachmentbottom" ) ); execnow set ui_w2pl_prestigeclass1_primaryattachmenttrigger ( getCACItemIndex( "prestigeclass1", "primaryattachmenttrigger" ) ); execnow set ui_w2pl_prestigeclass1_primaryattachmentmuzzle ( getCACItemIndex( "prestigeclass1", "primaryattachmentmuzzle" ) ); execnow set ui_w2pl_prestigeclass1_secondary ( getCACItemIndex( "prestigeclass1", "secondary" ) ); execnow set ui_w2pl_prestigeclass1_secondaryattachmenttop ( getCACItemIndex( "prestigeclass1", "secondaryattachmenttop" ) ); execnow set ui_w2pl_prestigeclass1_secondaryattachmentbottom ( getCACItemIndex( "prestigeclass1", "secondaryattachmentbottom" ) ); execnow set ui_w2pl_prestigeclass1_secondaryattachmenttrigger ( getCACItemIndex( "prestigeclass1", "secondaryattachmenttrigger" ) ); execnow set ui_w2pl_prestigeclass1_secondaryattachmentmuzzle ( getCACItemIndex( "prestigeclass1", "secondaryattachmentmuzzle" ) ); execnow set ui_w2pl_prestigeclass1_primarygrenade ( getCACItemIndex( "prestigeclass1", "primarygrenade" ) ); execnow set ui_w2pl_prestigeclass1_specialgrenade ( getCACItemIndex( "prestigeclass1", "specialgrenade" ) ); execnow set ui_w2pl_prestigeclass1_equipment ( getCACItemIndex( "prestigeclass1", "equipment" ) ); execnow set ui_w2pl_prestigeclass1_specialty1 ( getCACItemIndex( "prestigeclass1", "specialty1" ) ); execnow set ui_w2pl_prestigeclass1_specialty2 ( getCACItemIndex( "prestigeclass1", "specialty2" ) ); execnow set ui_w2pl_prestigeclass1_specialty3 ( getCACItemIndex( "prestigeclass1", "specialty3" ) );, 
+											;, 
+											( !IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_1 ) && ( !IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ) ) && IS_ONLINE_GAME ), FOCUS_CHECK( 1 ) )
+		
+											
+											
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	7, "@CLASS_CLASS2", 
+											scriptMenuResponse "cqb_mp,0"; ACTION_COMMON( 2 ), 
+											exec" set ui_class class_cqb; set ui_multi_s "HIGH_BOUND"; set ui_multi_dt 0";, 
+											;, 
+											( IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ) || IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_2 ) || !IS_ONLINE_GAME ), FOCUS_CHECK( 2 ) )	
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	7, dvarString( prestigeclass2 ), 
+											scriptMenuResponse "prestige2,0"; W2P_SEND_PRESTIGE2 ACTION_COMMON( 12 ),
+											exec "set ui_custom_name prestigeclass2; set ui_multi_s 0; set ui_multi_dt "HIGH_BOUND; setdvar ui_w2pl_on 1; execnow set ui_w2pl_prestigeclass2_primary ( getCACItemIndex( "prestigeclass2", "primary" ) ); execnow set ui_w2pl_prestigeclass2_primaryattachmenttop ( getCACItemIndex( "prestigeclass2", "primaryattachmenttop" ) ); execnow set ui_w2pl_prestigeclass2_primaryattachmentbottom ( getCACItemIndex( "prestigeclass2", "primaryattachmentbottom" ) ); execnow set ui_w2pl_prestigeclass2_primaryattachmenttrigger ( getCACItemIndex( "prestigeclass2", "primaryattachmenttrigger" ) ); execnow set ui_w2pl_prestigeclass2_primaryattachmentmuzzle ( getCACItemIndex( "prestigeclass2", "primaryattachmentmuzzle" ) ); execnow set ui_w2pl_prestigeclass2_secondary ( getCACItemIndex( "prestigeclass2", "secondary" ) ); execnow set ui_w2pl_prestigeclass2_secondaryattachmenttop ( getCACItemIndex( "prestigeclass2", "secondaryattachmenttop" ) ); execnow set ui_w2pl_prestigeclass2_secondaryattachmentbottom ( getCACItemIndex( "prestigeclass2", "secondaryattachmentbottom" ) ); execnow set ui_w2pl_prestigeclass2_secondaryattachmenttrigger ( getCACItemIndex( "prestigeclass2", "secondaryattachmenttrigger" ) ); execnow set ui_w2pl_prestigeclass2_secondaryattachmentmuzzle ( getCACItemIndex( "prestigeclass2", "secondaryattachmentmuzzle" ) ); execnow set ui_w2pl_prestigeclass2_primarygrenade ( getCACItemIndex( "prestigeclass2", "primarygrenade" ) ); execnow set ui_w2pl_prestigeclass2_specialgrenade ( getCACItemIndex( "prestigeclass2", "specialgrenade" ) ); execnow set ui_w2pl_prestigeclass2_equipment ( getCACItemIndex( "prestigeclass2", "equipment" ) ); execnow set ui_w2pl_prestigeclass2_specialty1 ( getCACItemIndex( "prestigeclass2", "specialty1" ) ); execnow set ui_w2pl_prestigeclass2_specialty2 ( getCACItemIndex( "prestigeclass2", "specialty2" ) ); execnow set ui_w2pl_prestigeclass2_specialty3 ( getCACItemIndex( "prestigeclass2", "specialty3" ) );, 
+											;, 
+											( !IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_2 ) && ( !IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ) ) && IS_ONLINE_GAME ), FOCUS_CHECK( 2 ) )
+		
+											
+
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	8, "@CLASS_CLASS3", 
+											scriptMenuResponse "assault_mp,0"; ACTION_COMMON( 3 ), 
+											exec "set ui_class class_assault; set ui_multi_s "HIGH_BOUND"; set ui_multi_dt 0";, 
+											;, 
+											( IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ) || IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_3 ) || !IS_ONLINE_GAME ), FOCUS_CHECK( 3 ) )	
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	8, dvarString( prestigeclass3 ), 
+											scriptMenuResponse "prestige3,0"; W2P_SEND_PRESTIGE3 ACTION_COMMON( 13 ),
+											exec "set ui_custom_name prestigeclass3; set ui_multi_s 0; set ui_multi_dt "HIGH_BOUND; setdvar ui_w2pl_on 1; execnow set ui_w2pl_prestigeclass3_primary ( getCACItemIndex( "prestigeclass3", "primary" ) ); execnow set ui_w2pl_prestigeclass3_primaryattachmenttop ( getCACItemIndex( "prestigeclass3", "primaryattachmenttop" ) ); execnow set ui_w2pl_prestigeclass3_primaryattachmentbottom ( getCACItemIndex( "prestigeclass3", "primaryattachmentbottom" ) ); execnow set ui_w2pl_prestigeclass3_primaryattachmenttrigger ( getCACItemIndex( "prestigeclass3", "primaryattachmenttrigger" ) ); execnow set ui_w2pl_prestigeclass3_primaryattachmentmuzzle ( getCACItemIndex( "prestigeclass3", "primaryattachmentmuzzle" ) ); execnow set ui_w2pl_prestigeclass3_secondary ( getCACItemIndex( "prestigeclass3", "secondary" ) ); execnow set ui_w2pl_prestigeclass3_secondaryattachmenttop ( getCACItemIndex( "prestigeclass3", "secondaryattachmenttop" ) ); execnow set ui_w2pl_prestigeclass3_secondaryattachmentbottom ( getCACItemIndex( "prestigeclass3", "secondaryattachmentbottom" ) ); execnow set ui_w2pl_prestigeclass3_secondaryattachmenttrigger ( getCACItemIndex( "prestigeclass3", "secondaryattachmenttrigger" ) ); execnow set ui_w2pl_prestigeclass3_secondaryattachmentmuzzle ( getCACItemIndex( "prestigeclass3", "secondaryattachmentmuzzle" ) ); execnow set ui_w2pl_prestigeclass3_primarygrenade ( getCACItemIndex( "prestigeclass3", "primarygrenade" ) ); execnow set ui_w2pl_prestigeclass3_specialgrenade ( getCACItemIndex( "prestigeclass3", "specialgrenade" ) ); execnow set ui_w2pl_prestigeclass3_equipment ( getCACItemIndex( "prestigeclass3", "equipment" ) ); execnow set ui_w2pl_prestigeclass3_specialty1 ( getCACItemIndex( "prestigeclass3", "specialty1" ) ); execnow set ui_w2pl_prestigeclass3_specialty2 ( getCACItemIndex( "prestigeclass3", "specialty2" ) ); execnow set ui_w2pl_prestigeclass3_specialty3 ( getCACItemIndex( "prestigeclass3", "specialty3" ) );, 
+											;, 
+											( !IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_3 ) && ( !IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ) ) && IS_ONLINE_GAME ), FOCUS_CHECK( 3 ) )
+		
+
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	9, "@CLASS_CLASS4", 
+											scriptMenuResponse "lmg_mp,0"; ACTION_COMMON( 4 ), 
+											exec "set ui_class class_lmg; set ui_multi_s "HIGH_BOUND"; set ui_multi_dt 0"; CLEAR_ITEM_NEW( FEATURE_CLOSEASSAULT ), 
+											;, 
+											( ( !IS_ITEM_LOCKED( FEATURE_CLOSEASSAULT ) && ( IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_4 ) || ( IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ) && !IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_4 ) ) ) ) || !IS_ONLINE_GAME ), FOCUS_CHECK( 4 ) )	
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	9, dvarString( prestigeclass4 ), 
+											scriptMenuResponse "prestige4,0"; W2P_SEND_PRESTIGE4 ACTION_COMMON( 14 ),
+											exec "set ui_custom_name prestigeclass4; set ui_multi_s 0; set ui_multi_dt "HIGH_BOUND; setdvar ui_w2pl_on 1; execnow set ui_w2pl_prestigeclass4_primary ( getCACItemIndex( "prestigeclass4", "primary" ) ); execnow set ui_w2pl_prestigeclass4_primaryattachmenttop ( getCACItemIndex( "prestigeclass4", "primaryattachmenttop" ) ); execnow set ui_w2pl_prestigeclass4_primaryattachmentbottom ( getCACItemIndex( "prestigeclass4", "primaryattachmentbottom" ) ); execnow set ui_w2pl_prestigeclass4_primaryattachmenttrigger ( getCACItemIndex( "prestigeclass4", "primaryattachmenttrigger" ) ); execnow set ui_w2pl_prestigeclass4_primaryattachmentmuzzle ( getCACItemIndex( "prestigeclass4", "primaryattachmentmuzzle" ) ); execnow set ui_w2pl_prestigeclass4_secondary ( getCACItemIndex( "prestigeclass4", "secondary" ) ); execnow set ui_w2pl_prestigeclass4_secondaryattachmenttop ( getCACItemIndex( "prestigeclass4", "secondaryattachmenttop" ) ); execnow set ui_w2pl_prestigeclass4_secondaryattachmentbottom ( getCACItemIndex( "prestigeclass4", "secondaryattachmentbottom" ) ); execnow set ui_w2pl_prestigeclass4_secondaryattachmenttrigger ( getCACItemIndex( "prestigeclass4", "secondaryattachmenttrigger" ) ); execnow set ui_w2pl_prestigeclass4_secondaryattachmentmuzzle ( getCACItemIndex( "prestigeclass4", "secondaryattachmentmuzzle" ) ); execnow set ui_w2pl_prestigeclass4_primarygrenade ( getCACItemIndex( "prestigeclass4", "primarygrenade" ) ); execnow set ui_w2pl_prestigeclass4_specialgrenade ( getCACItemIndex( "prestigeclass4", "specialgrenade" ) ); execnow set ui_w2pl_prestigeclass4_equipment ( getCACItemIndex( "prestigeclass4", "equipment" ) ); execnow set ui_w2pl_prestigeclass4_specialty1 ( getCACItemIndex( "prestigeclass4", "specialty1" ) ); execnow set ui_w2pl_prestigeclass4_specialty2 ( getCACItemIndex( "prestigeclass4", "specialty2" ) ); execnow set ui_w2pl_prestigeclass4_specialty3 ( getCACItemIndex( "prestigeclass4", "specialty3" ) ); CLEAR_ITEM_NEW( FEATURE_CLOSEASSAULT ), 
+											;, 
+											( !IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ) && !IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_4 ) && IS_ONLINE_GAME ), FOCUS_CHECK( 4 ) )
+		FRAME_CHOICE_DBUTTON_FOCUS_VIS_EX(	9, "@CLASS_CLASS4", 
+											;, 
+											;, 
+											( IS_ITEM_LOCKED( FEATURE_CLOSEASSAULT ) && IS_ONLINE_GAME ), decoration FOCUS_CHECK( 4 ) )
+		CHOICE_NEWICON_VIS( 9, "menu_mp_lobby_new", when( ( IS_ITEM_NEW( FEATURE_CLOSEASSAULT ) ) && IS_ONLINE_GAME ) )
+
+
+
+		
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	10, "@CLASS_CLASS5", 
+											scriptMenuResponse "sniper_mp,0"; ACTION_COMMON( 5 ), 
+											exec" set ui_class class_sniper; set ui_multi_s "HIGH_BOUND"; set ui_multi_dt 0"; CLEAR_ITEM_NEW( FEATURE_SNIPER ), 
+											;, 
+											( ( !IS_ITEM_LOCKED( FEATURE_SNIPER ) && ( IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_5 ) || ( IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ) && !IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_5 ) ) ) ) || !IS_ONLINE_GAME ), FOCUS_CHECK( 5 ) )	
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	10, dvarString( prestigeclass5 ), 
+											scriptMenuResponse "prestige5,0"; W2P_SEND_PRESTIGE5 ACTION_COMMON( 15 ),
+											exec "set ui_custom_name prestigeclass5; set ui_multi_s 0; set ui_multi_dt "HIGH_BOUND; setdvar ui_w2pl_on 1; execnow set ui_w2pl_prestigeclass5_primary ( getCACItemIndex( "prestigeclass5", "primary" ) ); execnow set ui_w2pl_prestigeclass5_primaryattachmenttop ( getCACItemIndex( "prestigeclass5", "primaryattachmenttop" ) ); execnow set ui_w2pl_prestigeclass5_primaryattachmentbottom ( getCACItemIndex( "prestigeclass5", "primaryattachmentbottom" ) ); execnow set ui_w2pl_prestigeclass5_primaryattachmenttrigger ( getCACItemIndex( "prestigeclass5", "primaryattachmenttrigger" ) ); execnow set ui_w2pl_prestigeclass5_primaryattachmentmuzzle ( getCACItemIndex( "prestigeclass5", "primaryattachmentmuzzle" ) ); execnow set ui_w2pl_prestigeclass5_secondary ( getCACItemIndex( "prestigeclass5", "secondary" ) ); execnow set ui_w2pl_prestigeclass5_secondaryattachmenttop ( getCACItemIndex( "prestigeclass5", "secondaryattachmenttop" ) ); execnow set ui_w2pl_prestigeclass5_secondaryattachmentbottom ( getCACItemIndex( "prestigeclass5", "secondaryattachmentbottom" ) ); execnow set ui_w2pl_prestigeclass5_secondaryattachmenttrigger ( getCACItemIndex( "prestigeclass5", "secondaryattachmenttrigger" ) ); execnow set ui_w2pl_prestigeclass5_secondaryattachmentmuzzle ( getCACItemIndex( "prestigeclass5", "secondaryattachmentmuzzle" ) ); execnow set ui_w2pl_prestigeclass5_primarygrenade ( getCACItemIndex( "prestigeclass5", "primarygrenade" ) ); execnow set ui_w2pl_prestigeclass5_specialgrenade ( getCACItemIndex( "prestigeclass5", "specialgrenade" ) ); execnow set ui_w2pl_prestigeclass5_equipment ( getCACItemIndex( "prestigeclass5", "equipment" ) ); execnow set ui_w2pl_prestigeclass5_specialty1 ( getCACItemIndex( "prestigeclass5", "specialty1" ) ); execnow set ui_w2pl_prestigeclass5_specialty2 ( getCACItemIndex( "prestigeclass5", "specialty2" ) ); execnow set ui_w2pl_prestigeclass5_specialty3 ( getCACItemIndex( "prestigeclass5", "specialty3" ) ); CLEAR_ITEM_NEW( FEATURE_SNIPER ), 
+											;, 
+											( !IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ) && !IS_ITEM_LOCKED( FEATURE_PRESTIGE_CLASS_5 ) && IS_ONLINE_GAME ), FOCUS_CHECK( 5 ) )
+		FRAME_CHOICE_DBUTTON_FOCUS_VIS_EX(	10, "@CLASS_CLASS5", 
+											;, 
+											;, 
+											( IS_ITEM_LOCKED( FEATURE_SNIPER ) && IS_ONLINE_GAME ), decoration FOCUS_CHECK( 5 ) )
+		CHOICE_NEWICON_VIS( 10, "menu_mp_lobby_new", when( ( IS_ITEM_NEW( FEATURE_SNIPER ) ) && IS_ONLINE_GAME ) )
+
+		// w2p: in-match Create a Class (menus loaded by ui_mp/mod_ingame.txt)
+		FRAME_CHOICE_BUTTON_FOCUS_VIS_EX(	11, "CREATE A CLASS", 
+											setdvar cac_back_menu_name "cac_main"; open cac_main;, 
+											;, 
+											;, 
+											!IS_ITEM_LOCKED( FEATURE_CREATE_A_CLASS ), ; )
+
+
+		
+		#define DATA_TABLE_PRIMARY_GRENADE			GetDefaultClassSlot( dvarstring( ui_class ), "primarygrenade" )
+		#define DATA_TABLE_PRIMARY					GetDefaultClassSlot( dvarstring( ui_class ), "primary" )
+		// no default attachments or camo for now
+		#define DATA_TABLE_PRIMARY_ATTACHMENT		0
+		#define DATA_TABLE_PRIMARY_CAMO				0
+		#define DATA_TABLE_SECONDARY				GetDefaultClassSlot( dvarstring( ui_class ), "secondary" )
+		// no default attachments or camo for now
+		#define DATA_TABLE_SECONDARY_ATTACHMENT		0
+		#define DATA_TABLE_SECONDARY_CAMO			0
+		#define DATA_TABLE_SPECIALTY1				GetDefaultClassSlot( dvarstring( ui_class ), "specialty1" )
+		#define DATA_TABLE_SPECIALTY2				GetDefaultClassSlot( dvarstring( ui_class ), "specialty2" )
+		#define DATA_TABLE_SPECIALTY3				GetDefaultClassSlot( dvarstring( ui_class ), "specialty3" )		
+		#define DATA_TABLE_EQUIPMENT				GetDefaultClassSlot( dvarstring( ui_class ), "equipment" )
+		#define DATA_TABLE_SPECIAL_GRENADE			GetDefaultClassSlot( dvarstring( ui_class ), "specialgrenade" )
+		#define DATA_TABLE_BODY						GetDefaultClassSlot( dvarstring( ui_class ), "body" )
+		#define DATA_TABLE_DEATHSTREAK				GetDefaultClassSlot( dvarstring( ui_class ), "deathstreak" )
+		#define DATA_TABLE_KILLSTREAK_TIER1			GetDefaultClassSlot( dvarstring( ui_class ), "killstreak1" )
+		#define DATA_TABLE_KILLSTREAK_TIER2			GetDefaultClassSlot( dvarstring( ui_class ), "killstreak2" )
+		#define DATA_TABLE_KILLSTREAK_TIER3			GetDefaultClassSlot( dvarstring( ui_class ), "killstreak3" )
+
+		/* ==================================== custom classes ============================================= */
+
+		#define STATS_PRIMARY					getCACItemIndex( ( dvarString( ui_custom_name ) ),  "primary" )
+		#define STATS_PRIMARY_ATTACHMENT		getCACItemIndex( ( dvarString( ui_custom_name ) ),  "primaryattachment" )
+		#define STATS_PRIMARY_CAMO				getCACItemIndex( ( dvarString( ui_custom_name ) ),  "primarycamo" )
+		#define STATS_SECONDARY					getCACItemIndex( ( dvarString( ui_custom_name ) ),  "secondary" )
+		#define STATS_SECONDARY_ATTACHMENT		getCACItemIndex( ( dvarString( ui_custom_name ) ),  "secondaryattachment" )
+		#define STATS_SECONDARY_CAMO			getCACItemIndex( ( dvarString( ui_custom_name ) ),  "secondarycamo" )
+		#define STATS_PRIMARY_GRENADE			getCACItemIndex( ( dvarString( ui_custom_name ) ),  "primarygrenade" )               
+		#define STATS_SPECIALTY1				getCACItemIndex( ( dvarString( ui_custom_name ) ),  "specialty1" )                    
+		#define STATS_SPECIALTY2				getCACItemIndex( ( dvarString( ui_custom_name ) ),  "specialty2" )                   
+		#define STATS_SPECIALTY3				getCACItemIndex( ( dvarString( ui_custom_name ) ),  "specialty3" )                   		
+		#define STATS_EQUIPMENT					getCACItemIndex( ( dvarString( ui_custom_name ) ),  "equipment" )                   
+		#define STATS_SPECIAL_GRENADE			getCACItemIndex( ( dvarString( ui_custom_name ) ),  "specialgrenade" ) 
+		#define STATS_BODY						getCACItemIndex( ( dvarString( ui_custom_name ) ),  "body" )              
+		#define STATS_DEATHSTREAK				getCACItemIndex( "cacLoadouts", "deathstreak" )                  
+		#define STATS_KILLSTREAK_TIER1			getCACItemIndex( "cacLoadouts", "killstreak1" )                  
+		#define STATS_KILLSTREAK_TIER2			getCACItemIndex( "cacLoadouts", "killstreak2" )                  
+		#define STATS_KILLSTREAK_TIER3			getCACItemIndex( "cacLoadouts", "killstreak3" )                  
+
+		#include "ui/safearea.menu"
+		
+		/* ================================================================================= */
+		/* ================================ LOADOUT DISPLAY ================================ */
+		/* ================================================================================= */
+
+		
+		#define STAT_CAC_PRIMARY_GRENADE		int(min( STATS_PRIMARY_GRENADE		+ dvarInt(ui_multi_s), DATA_TABLE_PRIMARY_GRENADE		+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_PRIMARY				int(min( STATS_PRIMARY				+ dvarInt(ui_multi_s), DATA_TABLE_PRIMARY				+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_PRIMARY_ATTACHMENT		int(min( STATS_PRIMARY_ATTACHMENT	+ dvarInt(ui_multi_s), DATA_TABLE_PRIMARY_ATTACHMENT	+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_PRIMARY_CAMO			int(min( STATS_PRIMARY_CAMO			+ dvarInt(ui_multi_s), DATA_TABLE_PRIMARY_CAMO			+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_SECONDARY				int(min( STATS_SECONDARY			+ dvarInt(ui_multi_s), DATA_TABLE_SECONDARY				+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_SECONDARY_ATTACHMENT	int(min( STATS_SECONDARY_ATTACHMENT	+ dvarInt(ui_multi_s), DATA_TABLE_SECONDARY_ATTACHMENT	+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_SECONDARY_CAMO			int(min( STATS_SECONDARY_CAMO		+ dvarInt(ui_multi_s), DATA_TABLE_SECONDARY_CAMO		+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_SPECIALTY1				int(min( STATS_SPECIALTY1			+ dvarInt(ui_multi_s), DATA_TABLE_SPECIALTY1			+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_SPECIALTY2				int(min( STATS_SPECIALTY2			+ dvarInt(ui_multi_s), DATA_TABLE_SPECIALTY2			+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_SPECIALTY3				int(min( STATS_SPECIALTY3			+ dvarInt(ui_multi_s), DATA_TABLE_SPECIALTY3			+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_EQUIPMENT				int(min( STATS_EQUIPMENT			+ dvarInt(ui_multi_s), DATA_TABLE_EQUIPMENT				+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_SPECIAL_GRENADE		int(min( STATS_SPECIAL_GRENADE		+ dvarInt(ui_multi_s), DATA_TABLE_SPECIAL_GRENADE		+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_BODY					int(min( STATS_BODY					+ dvarInt(ui_multi_s), DATA_TABLE_BODY					+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_DEATHSTREAK			int(min( STATS_DEATHSTREAK			+ dvarInt(ui_multi_s), DATA_TABLE_DEATHSTREAK			+ dvarInt(ui_multi_dt) ))
+		#define STAT_CAC_KILLSTREAK_TIER1		STATS_KILLSTREAK_TIER1
+		#define STAT_CAC_KILLSTREAK_TIER2		STATS_KILLSTREAK_TIER2
+		#define STAT_CAC_KILLSTREAK_TIER3		STATS_KILLSTREAK_TIER3
+		#define FIRST_ATTACHMENT_PRIMARY_WEAPON \
+				Select( dvarInt( ui_multi_s ) == 0, GetItemEquippedAttachment( dvarString( ui_custom_name ), STAT_CAC_PRIMARY, 0 ), -1 )
+		#define SECOND_ATTACHMENT_PRIMARY_WEAPON \
+				Select( dvarInt( ui_multi_s ) == 0, GetItemEquippedAttachment( dvarString( ui_custom_name ), STAT_CAC_PRIMARY, 1 ), -1 )
+		#define FIRST_ATTACHMENT_SECONDARY_WEAPON \
+				Select( dvarInt( ui_multi_s ) == 0, GetItemEquippedAttachment( dvarString( ui_custom_name ), STAT_CAC_SECONDARY, 0 ), -1 )
+		#define SECOND_ATTACHMENT_SECONDARY_WEAPON \
+				Select( dvarInt( ui_multi_s ) == 0, GetItemEquippedAttachment( dvarString( ui_custom_name ), STAT_CAC_SECONDARY, 1 ), -1 )
+			
+		// Frame setup
+		#define	CAC_HEIGHT							NEW_FRAME_DEFAULT_HEIGHT
+		#define CAC_WIDTH							( CAC_HEIGHT * FRAME_ASPECT_RATIO )
+		#define COMMON_ITEM_INFO_X					( -(NEW_FRAME_BUTTON_WIDTH+20) - 30 )
+		#define COMMON_ITEM_INFO_Y					( -CAC_HEIGHT/2 + NEW_FRAME_BG_Y_OFFSET( CAC_HEIGHT ) )
+		#define COMMON_ITEM_HORIZONTAL_ALIGN		HORIZONTAL_ALIGN_RIGHT
+
+		#include "ui_mp/cac_item_info.inc"
+
+		// Back button
+#ifdef PC
+		NEW_FRAME_BACK_BUTTON_ACTION( 640, 480, ON_ESC )
+#else //#ifdef PC
+		PREPROC_TEXT_DRAW_VIS( CHOICE_X_START -17 50 17 CHOICE_HORIZONTAL_ALIGN VERTICAL_ALIGN_BOTTOM, 0 0, "@PLATFORM_BACK", TEXTSIZE_DEFAULT, 0, 0, ITEM_ALIGN_BOTTOM_LEFT, 1 1 1 1, 1 )
+#endif //#ifdef PC
+	}
+}

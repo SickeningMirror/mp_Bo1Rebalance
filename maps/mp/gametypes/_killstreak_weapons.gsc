@@ -139,6 +139,8 @@ useCarriedKillstreakWeapon( hardpointType )
 
 	//Monitor weapon switching from the killstreak weapon
 	self thread watchKillsteakWeaponSwitch( hardpointType );
+	self thread watchHeldKillstreakDeath( hardpointType );
+	self thread trackHeldKillstreakAmmo( hardpointType );
 	
 	//We will monitor when to take the killstreak.
 	/*currentKillstreakId = maps\mp\gametypes\_hardpoints::getTopKillstreakUniqueId();
@@ -165,12 +167,30 @@ watchKillsteakWeaponSwitch( killstreakWeapon )
 		if( !self checkIfSwitchableWeapon( currentWeapon, newWeapon, killstreakWeapon, KillstreakId ) )
 			continue;
 
-		self TakeWeapon( killstreakWeapon );
-		self.firedKillstreakWeapon = true;
-		self.usingKillstreakHeldWeapon = undefined;
+		// a real switch away from the held killstreak weapon: save what is left (BO2 style)
+		// a zero reading only counts as "empty" while the player is alive and still holds the weapon
+		remaining = self saveHeldKillstreakAmmo( killstreakWeapon, KillstreakId, isAlive( self ) );
+		ksAmmoDebug( "KS switch: " + killstreakWeapon + " remaining=" + remaining );
 
-		waittillframeend;
-		self maps\mp\gametypes\_hardpoints::activateNextKillstreak();
+		self.usingKillstreakHeldWeapon = undefined;
+		self notify( "killstreak_weapon_switch" ); // ends the death/ammo watchers for this selection
+
+		if ( remaining == 0 )
+		{
+			// empty: the killstreak is used up
+			self TakeWeapon( killstreakWeapon );
+			self.firedKillstreakWeapon = true;
+
+			waittillframeend;
+			maps\mp\gametypes\_hardpoints::removeUsedKillstreak( killstreakWeapon, KillstreakId );
+			self maps\mp\gametypes\_hardpoints::activateNextKillstreak();
+		}
+		else
+		{
+			// ammo left: the killstreak stays on the stack and the weapon stays in the inventory
+			self.firedKillstreakWeapon = false;
+		}
+
 		break;
 
 	}
@@ -229,19 +249,27 @@ watchKillstreakWeaponUsage()
 			if( self.firedKillstreakWeapon )
 				continue;
 
+			self.firedKillstreakWeapon = true;
+
+			// the killstreak now stays on the stack until its ammo is gone, so the use is announced
+			// and counted only the first time it is fired, not every time it is re-equipped
+			id = maps\mp\gametypes\_hardpoints::getTopKillstreakUniqueId();
+			if( !IsDefined( id ) )
+				continue;
+
+			if( !IsDefined( self.pers["killstreak_announced"] ) )
+				self.pers["killstreak_announced"] = [];
+
+			if( IsDefined( self.pers["killstreak_announced"][id] ) )
+				continue;
+
+			self.pers["killstreak_announced"][id] = true;
+
 			level thread maps\mp\_popups::DisplayTeamMessageToAll( level.killstreaks[killstreakWeapon].inboundText, self );
 
 			self maps\mp\gametypes\_globallogic_score::setWeaponStat( killstreakWeapon, 1, "used" );
 			self maps\mp\gametypes\_hardpoints::playKillstreakStartDialog( killstreakWeapon, self.team );
-			maps\mp\gametypes\_hardpoints::removeUsedKillstreak( killstreakWeapon );
-			self.firedKillstreakWeapon = true;
-			self setActionSlot( 4, "" );
-			waittillframeend;
-	
-			maps\mp\gametypes\_hardpoints::activateNextKillstreak( );
 		}
-
-
 }
 
 isHeldKillstreakWeapon( killstreakType )
@@ -271,4 +299,107 @@ isGameplayWeapon( weapon )
 	}
 
 	return false;
+}
+
+// HELD KILLSTREAK AMMO (BO2 style)
+// The ammo left in a held killstreak weapon is stored per killstreak stack entry (its unique id) so it
+// survives switching weapons and dying. _hardpoints::giveKillstreakWeapon applies it when the weapon is given.
+
+// Returns the ammo left, or -1 if it can't be known.
+// A zero reading only counts when allowZero is set: the engine can clear or strip the weapon around death,
+// and that must not look like an empty weapon.
+saveHeldKillstreakAmmo( weapon, id, allowZero ) // self == player
+{
+	// the weapon is already gone (dropped or stripped): trust the last value saved while it was in hand
+	if ( !self HasWeapon( weapon ) )
+		return self savedKillstreakAmmoTotal( id );
+
+	total = self GetAmmoCount( weapon );
+
+	if ( total <= 0 && !allowZero )
+		return self savedKillstreakAmmoTotal( id );
+
+	if ( total < 0 )
+		total = 0;
+
+	if ( !IsDefined( id ) )
+		return total;
+
+	clip = self GetWeaponAmmoClip( weapon );
+	if ( clip > total )
+		clip = total;
+
+	if ( !IsDefined( self.pers["killstreak_saved_clip"] ) )
+	{
+		self.pers["killstreak_saved_clip"] = [];
+		self.pers["killstreak_saved_stock"] = [];
+	}
+
+	self.pers["killstreak_saved_clip"][id] = clip;
+	self.pers["killstreak_saved_stock"][id] = total - clip;
+
+	return total;
+}
+
+// -1 if nothing has been saved for this stack entry
+savedKillstreakAmmoTotal( id ) // self == player
+{
+	if ( !IsDefined( id ) || !IsDefined( self.pers["killstreak_saved_clip"] ) || !IsDefined( self.pers["killstreak_saved_clip"][id] ) )
+		return -1;
+
+	return self.pers["killstreak_saved_clip"][id] + self.pers["killstreak_saved_stock"][id];
+}
+
+// keep the saved ammo current while the weapon is in hand, so it is right even if the engine clears it on death
+trackHeldKillstreakAmmo( weapon ) // self == player
+{
+	self notify( "ks_held_track_restart" );
+	self endon( "ks_held_track_restart" );
+	self endon( "disconnect" );
+	self endon( "death" );
+	self endon( "killstreak_weapon_switch" );
+
+	id = maps\mp\gametypes\_hardpoints::getTopKillstreakUniqueId();
+
+	for ( ;; )
+	{
+		wait( 0.05 );
+
+		if ( self GetCurrentWeapon() == weapon )
+			self saveHeldKillstreakAmmo( weapon, id, true );
+	}
+}
+
+watchHeldKillstreakDeath( weapon ) // self == player
+{
+	self notify( "ks_held_death_restart" );
+	self endon( "ks_held_death_restart" );
+	self endon( "disconnect" );
+	self endon( "killstreak_weapon_switch" );
+
+	id = maps\mp\gametypes\_hardpoints::getTopKillstreakUniqueId();
+
+	self waittill( "death" );
+
+	// zero readings are ignored here, so the last value saved while alive is what counts
+	remaining = self saveHeldKillstreakAmmo( weapon, id, false );
+
+	ksAmmoDebug( "KS death: " + weapon + " remaining=" + remaining );
+
+	// ammo left, or unknown: the killstreak stays on the stack and is back on the next spawn
+	if ( remaining != 0 )
+		return;
+
+	// the weapon was seen empty while alive: the killstreak is used up
+	maps\mp\gametypes\_hardpoints::removeUsedKillstreak( weapon, id );
+}
+
+// set scr_ks_ammo_debug 1 to print what the carry-over is doing
+ksAmmoDebug( msg )
+{
+	if ( !GetDvarInt( "scr_ks_ammo_debug" ) )
+		return;
+
+	iPrintLn( msg );
+	println( msg );
 }

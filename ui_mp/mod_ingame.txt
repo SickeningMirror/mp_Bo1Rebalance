@@ -1,0 +1,8 @@
+// Plutonium loads this menu list in a match (ui_mp/mod_ingame.txt).
+// w2p: Create-a-Class menus, so they can be opened from the class menu mid-match.
+{
+	loadMenu { "ui_mp/cac_main.menu" }
+	loadMenu { "ui_mp/cac_custom.menu" }
+	loadMenu { "ui_mp/cac_weapon.menu" }
+	loadMenu { "ui_mp/cac_popups.menu" }
+}

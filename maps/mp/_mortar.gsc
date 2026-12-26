@@ -18,6 +18,8 @@ init()
 	level.mortarDangerMaxRadius = 300;
 	level.mortarDangerMinRadius = 200;
 	level.mortarSelectorRadius = 800;
+	level.killstreakSweepDuration = 4.0;	// seconds of radar for the single sweep
+	level.killstreakSweepCooldown = 30.0;	// seconds between sweeps (each killstreak has its own)
 	level.mortarDangerForwardPush = 1.5;
 	level.mortarDangerOvalScale = 6.0;
 	level.mortarCanonShellCount =  maps\mp\gametypes\_tweakables::getTweakableValue( "killstreak", "mortarCanonShellCount" );
@@ -112,6 +114,10 @@ selectMortarLocation( hardpointType )
 {
 	self beginLocationMortarSelection( "map_mortar_selector", level.mortarSelectorRadius );
 	self.selectingLocation = true;
+	self.killstreakSelectionActive = true;
+
+	// one radar sweep per life, lasts only while the mortar area selection is open
+	self thread killstreakRadarSweep( "mortar" );
 
 	self thread endSelectionThink();
 
@@ -123,11 +129,15 @@ selectMortarLocation( hardpointType )
 		if ( !IsDefined( location ) )
 		{
 			// selection was cancelled
+			self.killstreakSelectionActive = false;
 			return false;
 		}
 
 		locations[i] = location;
 	}
+
+	// selector is closed once every area is confirmed
+	self.killstreakSelectionActive = false;
 
 	if ( self maps\mp\_killstreakrules::isKillstreakAllowed( hardpointType, self.team ) == false)
 	{
@@ -135,6 +145,107 @@ selectMortarLocation( hardpointType )
 	}
 
 	return self finishHardpointLocationUsage( locations, ::useMortar );
+}
+
+// Personal spy plane sweep shared by the location-select killstreaks (mortar, bomber,
+// napalm, helicopter). Call as: self thread maps\mp\_mortar::killstreakRadarSweep( "name" );
+// The caller sets self.killstreakSelectionActive = true when its selector opens and
+// false when the selector closes.
+//
+// Uses the same per-player radar state as _spyplane.gsc (radar_client UI flag +
+// hasSpyplane), so only the owner sees enemies.
+// A single sweep only: radar is up for one sweep (level.killstreakSweepDuration), then
+// switched off, or earlier if the selection menu closes for any reason.
+// Sweeps are limited by a cooldown (level.killstreakSweepCooldown) that each killstreak
+// (by sweepName) has separately, counted from the end of that streak's last sweep.
+// The cooldown is time based, so it carries over through death.
+killstreakRadarSweep( sweepName )
+{
+	self endon ( "disconnect" );
+
+	debugSweep = getDvarIntDefault( #"scr_sweepdebug", 0 );
+
+	sweepDuration = 4.0;
+	if ( isDefined( level.killstreakSweepDuration ) )
+		sweepDuration = level.killstreakSweepDuration;
+
+	cooldownMs = 30000;
+	if ( isDefined( level.killstreakSweepCooldown ) )
+		cooldownMs = int( level.killstreakSweepCooldown * 1000 );
+
+	if ( !isDefined( self.killstreakSweepReadyTime ) )
+		self.killstreakSweepReadyTime = [];
+
+	// this killstreak is still on cooldown from its last sweep
+	if ( isDefined( self.killstreakSweepReadyTime[sweepName] ) && gettime() < self.killstreakSweepReadyTime[sweepName] )
+	{
+		if ( debugSweep )
+			self iPrintLn( "sweep " + sweepName + ": cooldown, " + int( ( self.killstreakSweepReadyTime[sweepName] - gettime() ) / 1000 ) + "s left" );
+		return;
+	}
+
+	previousSpyplane = 0;
+	if ( isDefined( self.hasSpyplane ) )
+		previousSpyplane = self.hasSpyplane;
+
+	if ( debugSweep )
+		self iPrintLn( "sweep " + sweepName + ": started" );
+
+	// one sweep: ends after the sweep time, or earlier if the selection closes
+	sweepEnd = gettime() + int( sweepDuration * 1000 );
+
+	// block a second sweep while this one runs; reset to the real end time below
+	self.killstreakSweepReadyTime[sweepName] = sweepEnd + cooldownMs;
+
+	while ( gettime() < sweepEnd && isAlive( self ) && isDefined( self.killstreakSelectionActive ) && self.killstreakSelectionActive )
+	{
+		// re-applied every frame because UAVTracker (FFA) resets radar_client on any "uav_update"
+		if ( !isDefined( self.hasSpyplane ) || self.hasSpyplane < 1 )
+			self.hasSpyplane = 1;
+		self setClientUIVisibilityFlag( "radar_client", 1 );
+		wait( 0.05 );
+	}
+
+	// cooldown counts from when the sweep actually ended (it can end early)
+	self.killstreakSweepReadyTime[sweepName] = gettime() + cooldownMs;
+
+	if ( debugSweep )
+		self iPrintLn( "sweep " + sweepName + ": ended" );
+
+	// sweep over - hand radar back to whatever the player legitimately has
+	if ( self killstreakHasRealRadar() )
+	{
+		self.hasSpyplane = previousSpyplane;
+		self setClientUIVisibilityFlag( "radar_client", 1 );
+	}
+	else
+	{
+		self.hasSpyplane = 0;
+		self setClientUIVisibilityFlag( "radar_client", 0 );
+	}
+}
+
+// true if the player has a real UAV / satellite / radar perk running independent of the sweep
+killstreakHasRealRadar()
+{
+	if ( isDefined( self.pers["hasRadar"] ) && self.pers["hasRadar"] )
+		return true;
+
+	if ( !isDefined( self.entnum ) )
+		self.entnum = self getEntityNumber();
+
+	if ( level.teambased )
+		key = self.team;
+	else
+		key = self.entnum;
+
+	if ( isDefined( level.activeUAVs ) && isDefined( level.activeUAVs[key] ) && level.activeUAVs[key] > 0 )
+		return true;
+
+	if ( isDefined( level.activeSatellites ) && isDefined( level.activeSatellites[key] ) && level.activeSatellites[key] > 0 )
+		return true;
+
+	return false;
 }
 
 //callStrike_bomb( bombTime, coord, repeat, owner )
@@ -649,7 +760,7 @@ doMortar(origins, owner, team, ownerDeathCount )
 	flakDistance = GetDvarFloat( #"scr_mortarDistance");
 	if( flakDistance == 0 )
 	{
-		flakDistance = 6000;
+		flakDistance = 3000;
 	}
 
 	for ( currentMortar = 0; currentMortar < level.mortarSelectionCount; currentMortar++ )

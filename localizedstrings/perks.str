@@ -1,0 +1,101 @@
+VERSION             "1"
+CONFIG              "C:\projects\cod\t5\bin\StringEd.cfg"
+FILENOTES           ""
+
+REFERENCE           GHOST
+LANG_ENGLISH        "Cold Blooded"
+
+REFERENCE           GHOST_CAPS_NEWLINE
+LANG_ENGLISH        "COLD BLOODED"
+
+REFERENCE           GHOST_DESC
+LANG_ENGLISH        "Avoid targeting from aircraft, IR scopes, and Sentry Guns."
+
+REFERENCE           GHOST_PRO
+LANG_ENGLISH        "Cold Blooded Pro"
+
+REFERENCE           GHOST_PRO_CAPS_NEWLINE
+LANG_ENGLISH        "COLD BLOODED\n PRO"
+
+REFERENCE           GHOST_PRO_DESC
+LANG_ENGLISH        "+No red crosshair or name when targeted."
+
+REFERENCE           LIGHTWEIGHT
+LANG_ENGLISH        "Ghost"
+
+REFERENCE           LIGHTWEIGHT_CAPS_NEWLINE
+LANG_ENGLISH        "GHOST"
+
+REFERENCE           LIGHTWEIGHT_DESC
+LANG_ENGLISH        "Remain hidden from enemy Spy Planes."
+
+REFERENCE           LIGHTWEIGHT_PRO
+LANG_ENGLISH        "Ghost Pro"
+
+REFERENCE           LIGHTWEIGHT_PRO_CAPS_NEWLINE
+LANG_ENGLISH        "GHOST\n PRO"
+
+REFERENCE           LIGHTWEIGHT_PRO_DESC
+LANG_ENGLISH        "+Remain invisible to Motion Sensors."
+
+REFERENCE           HARDLINE_DESC
+LANG_ENGLISH        "Earn killstreak rewards with one less kill and objective scores count as kills."
+
+REFERENCE           HARDLINE_PRO_DESC
+LANG_ENGLISH        "+Change the contents of a Care Package and assists count as kills."
+
+REFERENCE           SCOUT
+LANG_ENGLISH        "Stalker"
+
+REFERENCE           SCOUT_CAPS_NEWLINE
+LANG_ENGLISH        "STALKER"
+
+REFERENCE           SCOUT_DESC
+LANG_ENGLISH        "Hold breath longer when scoped and removes movement speed penalty from ADS (except Sniper Rifles)."
+
+REFERENCE           SCOUT_PRO
+LANG_ENGLISH        "Stalker Pro"
+
+REFERENCE           SCOUT_PRO_CAPS_NEWLINE
+LANG_ENGLISH        "STALKER\n PRO"
+
+REFERENCE           SCOUT_PRO_DESC
+LANG_ENGLISH        "+Switch weapon faster and delay claymore detonation."
+
+REFERENCE           PROFESSIONAL_PRO_DESC
+LANG_ENGLISH        "+Start with one extra Lethal and Tactical Grenade and can use a Primary in the Secondary slot."
+
+REFERENCE           MARATHON_DESC
+LANG_ENGLISH        "Move faster."
+
+REFERENCE           MARATHON_PRO_DESC
+LANG_ENGLISH        "+Sprint for an unlimited duration."
+
+REFERENCE           NINJA_PRO_DESC
+LANG_ENGLISH        "+Take no fall damage."
+
+REFERENCE           SECOND_CHANCE
+LANG_ENGLISH        "Awareness"
+
+REFERENCE           SECOND_CHANCE_CAPS_NEWLINE
+LANG_ENGLISH        "AWARENESS"
+
+REFERENCE           SECOND_CHANCE_DESC
+LANG_ENGLISH        "Hear enemies louder."
+
+REFERENCE           SECOND_CHANCE_PRO
+LANG_ENGLISH        "Awareness Pro"
+
+REFERENCE           SECOND_CHANCE_PRO_CAPS_NEWLINE
+LANG_ENGLISH        "AWARENESS\n PRO"
+
+REFERENCE           SECOND_CHANCE_PRO_DESC
+LANG_ENGLISH        "+Detect enemy explosives."
+
+REFERENCE           HACKER_DESC
+LANG_ENGLISH        "Detect enemy equipment and turrets."
+
+REFERENCE           HACKER_PRO_DESC
+LANG_ENGLISH        "+Sabotage enemy equipment and turrets and booby trap stolen crates."
+
+ENDMARKER

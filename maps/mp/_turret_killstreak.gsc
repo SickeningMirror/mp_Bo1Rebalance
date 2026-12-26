@@ -604,6 +604,11 @@ initTurret( turret )
 	else if( turret.turretType == "tow" )
 		turret thread turret_tow_think( self );
 
+	if( turret.turretType == "sentry" )
+	{
+		turret thread turret_force_decoy_target();
+	}
+
 	turret.turret_active = true;
 
 	// Create the spawn influencer	
@@ -1370,4 +1375,43 @@ turret_debug_line( start, end, color )
 			line(start, end, color, 1, 1, 300);
 	}
 #/
+}
+
+
+// Sentry guns lock onto a hostile decoy grenade while it is active.
+turret_force_decoy_target()
+{
+	self endon( "death" );
+	self endon( "turret_deactivated" );
+	self endon( "hacked" );
+
+	forced = undefined;
+
+	for ( ;; )
+	{
+		wait 0.25;
+
+		decoy = undefined;
+
+		stunned = self maps\mp\gametypes\_weaponobjects::isStunned();
+
+		if ( IsDefined( self.owner ) && !self.carried && self.turret_active && !stunned )
+		{
+			decoy = maps\mp\_decoy::decoyGetTarget( self.origin, self.team, self.owner, level.decoySentryRange, false );
+		}
+
+		if ( IsDefined( decoy ) )
+		{
+			if ( !IsDefined( forced ) || forced != decoy )
+			{
+				self SetTargetEntity( decoy );
+				forced = decoy;
+			}
+		}
+		else if ( IsDefined( forced ) )
+		{
+			self ClearTargetEntity();
+			forced = undefined;
+		}
+	}
 }
